@@ -95,6 +95,8 @@ input[type=text],input[type=email],input[type=number],input[type=url]{font:inher
 .gnav button:hover{background:rgba(255,250,243,.08)}
 .soon{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,250,243,.4);border-radius:999px;padding:1px 8px;white-space:nowrap}
 .soonnote{font-size:13px;line-height:1.4;background:rgba(255,250,243,.1);border-radius:12px;padding:10px 12px;margin:0}
+/* Christmas closed (XMAS_OPEN false): hide the planner, show the wrapped-up panel */
+.xclosed .hero,.xclosed .filters,.xclosed #quick,.xclosed #people,.xclosed section[aria-labelledby="ppl-h"]{display:none !important}
 .gmain{min-width:0;background:var(--stripes) top/100% 8px no-repeat,var(--bg);padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
 @media (max-width:820px){
@@ -459,8 +461,7 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
   /* ---------- Christmas open or closed ---------- */
   function applyXmasState() {
     var closed = !XMAS_OPEN;
-    ["quick", "people"].forEach(function (id) { $(id).hidden = closed; });
-    document.querySelectorAll(".hero, .filters, section[aria-labelledby='ppl-h']").forEach(function (e) { e.hidden = closed; });
+    $("app").classList.toggle("xclosed", closed);
     $("xmas-closed").hidden = !closed;
     $("xmas-pill").hidden = !closed;
     $("days").hidden = closed;
