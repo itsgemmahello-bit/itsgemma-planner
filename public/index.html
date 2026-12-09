@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Christmas Planner | @itsgemma__</title>
-<meta name="description" content="A free Christmas present planner: everyone you're buying for, a budget each, and a tick when it's ordered and when it arrives.">
+<title>Gem's family hub | @itsgemma__</title>
+<meta name="description" content="Gem's family hub: lists, a calendar and more for the whole family, free, opening in the new year.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cormorant+Garamond:wght@700&family=Nunito:wght@400;700;800&display=swap">
@@ -175,43 +175,44 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
 </head>
 <body>
 
-<div id="loading">Opening your planner…</div>
+<div id="loading">Opening your hub…</div>
 
 <!-- Sign-up page: what anyone sees before they have a planner -->
 <main id="gate" hidden>
   <div class="gate">
     <section>
       <span class="sig">@itsgemma__</span>
-      <span class="kicker">Free Christmas planner</span>
-      <h1>Every present, for every person, on one page.</h1>
-      <p class="sub" style="margin-top:12px">Add everyone you're buying for, give each one a budget, and tick presents off when they're ordered and when they arrive or you've bought them. It saves as you go and works on your phone and your laptop.</p>
+      <span class="kicker">Gem's family hub, free</span>
+      <h1>The lists and the calendar, out of your head and on one page.</h1>
+      <p class="sub" style="margin-top:12px">Gem's family hub opens in the new year, starting with lists and a calendar. Sign up now and you're first in when it opens, with your own link so it works on your phone and your laptop.</p>
       <ul class="points">
-        <li>See exactly what you've spent and what's left, person by person</li>
-        <li>Paste the link to a present so you can find it again</li>
-        <li>Tick it when it's ordered, and again when it arrives or you've bought it in store</li>
+        <li>Lists: shopping that sorts itself by aisle, to do, and any list you like, with a copy button for WhatsApp</li>
+        <li>Calendar: the whole family's week on one page</li>
+        <li>More pages through the year, and the Christmas present planner back for Christmas 2027</li>
       </ul>
       <div class="mock" aria-hidden="true">
         <span class="eg">Example</span>
-        <div class="mh">Nan <span>£34 of £40</span></div>
-        <div class="mg"><span>Slippers, size 6</span><em>Arrived</em></div>
-        <div class="mg"><span>Photo calendar</span><em>Ordered</em></div>
+        <div class="mh">Shopping <span>3 to get</span></div>
+        <div class="mg"><span>Bananas</span><em>Fruit and veg</em></div>
+        <div class="mg"><span>Milk</span><em>Fridge</em></div>
+        <div class="mg"><span>Kitchen roll</span><em>Household</em></div>
       </div>
     </section>
 
     <section class="card">
-      <h2>Start your planner</h2>
+      <h2>Save your place</h2>
       <form id="signup" class="card" style="box-shadow:none;border:0;padding:0;background:none" novalidate>
         <label class="f" for="su-name">First name<input id="su-name" name="name" type="text" autocomplete="given-name" maxlength="40" required></label>
         <label class="f" for="su-email">Email<input id="su-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <label class="check optin" for="su-news"><input id="su-news" name="news" type="checkbox"><span><strong>Yes please, keep me on track.</strong> A few short emails before Christmas with what to sort next, plus first look at Gem's family hub in the new year. Unsubscribe any time.</span></label>
+        <label class="check optin" for="su-news"><input id="su-news" name="news" type="checkbox"><span><strong>Yes please, keep me posted.</strong> A short email when the hub opens, and the odd one from Gem through the year with what's new. Unsubscribe any time.</span></label>
         <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn primary big" id="su-go" type="submit">Start my planner</button>
-        <p class="note">We'll email you your own link too, so you can open your planner on any device. <a href="/privacy.html">How your details are used</a>.</p>
+        <button class="btn primary big" id="su-go" type="submit">Save my place</button>
+        <p class="note">We'll email you your own link too, so you can open the hub on any device. <a href="/privacy.html">How your details are used</a>.</p>
         <p class="msg" id="su-msg" role="status" aria-live="polite"></p>
       </form>
 
       <form id="resend" style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px" novalidate>
-        <h3 style="margin:0;font-size:16px">Already started one?</h3>
+        <h3 style="margin:0;font-size:16px">Already signed up?</h3>
         <p class="msg err" id="link-msg" role="alert"></p>
         <label class="f" for="rs-email">Your email<input id="rs-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
         <button class="btn" id="rs-go" type="submit">Email me my link</button>
@@ -225,13 +226,13 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
 <div id="app" class="gshell" hidden>
   <aside class="gside">
     <div class="gbrand">
-      <span class="sig">Your</span><p class="nm">Christmas</p>
+      <span class="sig">Your</span><p class="nm" id="brand-nm">Christmas</p>
       <p class="by">by @itsgemma__</p>
     </div>
     <nav class="gnav" aria-label="Your pages">
       <p>YOUR PAGES</p>
       <div class="list">
-        <a class="on" aria-current="page" href="/">Christmas</a>
+        <a class="on" aria-current="page" href="/">Christmas <span class="soon" id="xmas-pill" hidden>Back for 2027</span></a>
         <button type="button" data-soon="Calendar">Calendar <span class="soon">Coming soon</span></button>
         <button type="button" data-soon="Lists">Lists <span class="soon">Coming soon</span></button>
         <button type="button" data-soon="Meals">Meals <span class="soon">Coming soon</span></button>
@@ -245,9 +246,15 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
   <div class="gmain">
     <div class="wrap">
       <header class="top">
-        <div><span class="kicker" id="hi">Hi</span><h1>Christmas presents</h1></div>
+        <div><span class="kicker" id="hi">Hi</span><h1 id="page-h1">Christmas presents</h1></div>
         <span class="days" id="days"></span>
       </header>
+
+      <section class="card" id="xmas-closed" hidden aria-labelledby="xc-h">
+        <h2 id="xc-h">Christmas 2026 is wrapped up</h2>
+        <p class="sub">The present planner is back for Christmas 2027, and anything you saved in it is kept safe until then.</p>
+        <p class="sub">Lists open in the new year, then the calendar, and you'll get an email when each one is ready. Nothing to do for now.</p>
+      </section>
 
       <section class="hero" aria-label="Totals">
         <div class="tiles">
@@ -302,12 +309,12 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
         <span><span class="status" id="status">All saved</span> · <span id="who"></span></span>
         <span class="acts" id="foot-acts">
           <button class="linkbtn" id="signout" type="button">Sign out</button>
-          <button class="linkbtn" id="del-open" type="button" style="color:var(--bad)">Delete my planner</button>
+          <button class="linkbtn" id="del-open" type="button" style="color:var(--bad)">Delete my details</button>
           <a href="/privacy.html" class="linkbtn">Privacy</a>
         </span>
       </footer>
       <div class="confirm" id="del-confirm" hidden>
-        <span>Delete your planner and your details? This can't be undone.</span>
+        <span>Delete everything you've saved and your details? This can't be undone.</span>
         <button class="btn sm danger" id="del-yes" type="button">Yes, delete everything</button>
         <button class="btn sm" id="del-no" type="button">Keep it</button>
       </div>
@@ -321,6 +328,7 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
   var $ = function (id) { return document.getElementById(id); };
   var GBP = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
   var money = function (n) { var s = GBP.format(n || 0); return s.slice(-3) === ".00" ? s.slice(0, -3) : s; };
+  var XMAS_OPEN = false; // false from 9 Dec 2026: the present planner is closed until Christmas 2027. Set true to reopen it.
   var state = { people: [], gifts: [] };
   var base = null, me = null, filter = "all", whoFor = null;
   var saveTimer = null, saving = false, pending = false;
@@ -349,18 +357,18 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.className = "msg err"; m.textContent = "That email doesn't look right. Check it and try again."; $("su-email").focus(); return; }
     $("su-go").disabled = true; $("su-go").textContent = "Starting…";
     api("signup", { method: "POST", body: { name: name, email: email, news: $("su-news").checked, website: $("su-website").value } }).then(function (r) {
-      $("su-go").disabled = false; $("su-go").textContent = "Start my planner";
+      $("su-go").disabled = false; $("su-go").textContent = "Save my place";
       if (r.status === 200 && r.data.status === "in") return load();
       if (r.status === 200) { m.textContent = r.data.message; return; }
       m.className = "msg err"; m.textContent = (r.data.error || "Something went wrong. Try again in a minute.") + (r.data.detail ? " [" + r.data.detail + "]" : "");
-    }).catch(function () { $("su-go").disabled = false; $("su-go").textContent = "Start my planner"; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
+    }).catch(function () { $("su-go").disabled = false; $("su-go").textContent = "Save my place"; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
   });
   $("resend").addEventListener("submit", function (e) {
     e.preventDefault();
     var m = $("rs-msg"); m.className = "msg"; m.textContent = "";
     $("rs-go").disabled = true;
     api("resend-link", { method: "POST", body: { email: $("rs-email").value.trim() } }).then(function (r) {
-      $("rs-go").disabled = false; m.textContent = r.data.message || "If that email has a planner, a fresh link is on its way.";
+      $("rs-go").disabled = false; m.textContent = r.data.message || "If that email is signed up, a fresh link is on its way.";
     }).catch(function () { $("rs-go").disabled = false; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
   });
 
@@ -373,6 +381,7 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
       $("loading").hidden = true; $("gate").hidden = true; $("app").hidden = false;
       $("hi").textContent = "Hi " + me.name;
       $("who").textContent = "Signed in as " + me.email;
+      applyXmasState();
       render();
     }).catch(function () { showGate("Couldn't connect. Check your internet and refresh the page."); });
   }
@@ -446,6 +455,18 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
     changed();
   });
   $("qa-price").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("qa-form").requestSubmit(); } });
+
+  /* ---------- Christmas open or closed ---------- */
+  function applyXmasState() {
+    var closed = !XMAS_OPEN;
+    ["quick", "people"].forEach(function (id) { $(id).hidden = closed; });
+    document.querySelectorAll(".hero, .filters, section[aria-labelledby='ppl-h']").forEach(function (e) { e.hidden = closed; });
+    $("xmas-closed").hidden = !closed;
+    $("xmas-pill").hidden = !closed;
+    $("days").hidden = closed;
+    $("page-h1").textContent = closed ? "Your family hub" : "Christmas presents";
+    $("brand-nm").textContent = closed ? "Family hub" : "Christmas";
+  }
 
   /* ---------- Filters, coming soon, footer ---------- */
   document.querySelectorAll(".filters .chip").forEach(function (b) {
