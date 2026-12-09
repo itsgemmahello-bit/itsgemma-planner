@@ -2,13 +2,13 @@ import * as A from './_lib/auth.js';
 import * as S0 from './_lib/store.js';
 import * as U from './_lib/users.js';
 import * as K from './_lib/klaviyo.js';
-import * as P from './_lib/planner.js';
+import * as H from './_lib/hub.js';
 import { json, parseBody, safe, v2 } from './_lib/http.js';
 
-const CHECK = 'You already have a planner with that email. Your personal link is on its way to your inbox (check spam too).';
+const CHECK = "You're already signed up with that email. Your personal link is on its way to your inbox (check spam too).";
 
-// POST { name, email, news, website } -> new email: create the planner and sign straight in, then email the link
-// for other devices. Known email: never sign in (that would open someone else's planner), just email their link.
+// POST { name, email, news, website } -> new email: create the hub and sign straight in, then email the link
+// for other devices. Known email: never sign in (that would open someone else's hub), just email their link.
 const handler = safe(async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'POST only' });
   if (A.rateLimited('signup:' + A.ip(event), 8)) return json(429, { error: 'Too many tries. Give it a few minutes.' });
@@ -30,7 +30,7 @@ const handler = safe(async (event) => {
   const now = new Date().toISOString();
   const user = { id: A.newId(), name, email, created: now, lastSeen: now, news: Boolean(d.news), tokenHash: null };
   await S.set(`email/${A.hash(email)}`, { id: user.id });
-  await S.set(`planner/${user.id}`, P.empty());
+  await S.set(`hub/${user.id}`, H.empty());
   const link = await U.newLink(S, user);
   await K.sendLink({ email, name, link, isNew: true });
   if (user.news) await K.subscribe({ email });

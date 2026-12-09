@@ -1,8 +1,8 @@
 {
-  "name": "itsgemma-christmas",
+  "name": "itsgemma-family-hub",
   "private": true,
   "version": "1.0.0",
-  "description": "@itsgemma__ Christmas planner: free sign-up, one personal planner per person (Netlify + Netlify Blobs + Klaviyo)",
+  "description": "Gem's family hub by @itsgemma__: free sign-up, lists and a calendar per person (Netlify + Netlify Blobs + Klaviyo)",
   "scripts": {
     "test": "node --test tests/run.js",
     "dev": "netlify dev"

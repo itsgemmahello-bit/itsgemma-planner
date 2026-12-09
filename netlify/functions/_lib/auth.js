@@ -6,7 +6,7 @@ const SECRET = () => {
   if (!s || s.length < 32) throw new Error('SESSION_SECRET missing or shorter than 32 characters');
   return s;
 };
-const COOKIE = 'xmas';
+const COOKIE = 'xmas'; // kept from the site's first version so nobody already signed in gets signed out
 const DAYS = 365;
 
 const b64u = (buf) => Buffer.from(buf).toString('base64url');
