@@ -20,7 +20,7 @@ async function newLink(S, user) {
   user.tokenHash = A.hash(token);
   await S.set(`token/${user.tokenHash}`, { id: user.id });
   await S.set(`users/${user.id}`, user);
-  return K.plannerLink(token);
+  return K.hubLink(token);
 }
 
 export { findByEmail, current, newLink };

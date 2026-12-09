@@ -3,7 +3,7 @@ import { getStore } from '@netlify/blobs';
 //   users/<id>        { id, name, email, created, lastSeen, news, tokenHash }
 //   email/<sha256>    { id }            find a person by email
 //   token/<sha256>    { id }            find a person by their personal link
-//   planner/<id>      { people, gifts, updatedAt }
+//   hub/<id>          { lists, cal: { people, events, tasks }, updatedAt }
 // Tests swap in a memory store with useMemoryStore().
 let memory = null;
 
@@ -20,6 +20,7 @@ function useMemoryStore() {
 
 function open() {
   if (memory) return memory;
+  // The store keeps its original name from the site's first version: renaming it would orphan everyone's account.
   const s = getStore({ name: 'christmas', consistency: 'strong' });
   return {
     get: (k) => s.get(k, { type: 'json' }),

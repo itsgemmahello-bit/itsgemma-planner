@@ -1,16 +1,18 @@
-# Christmas planner: putting it live
+# Gem's family hub: putting it live
 
-The free @itsgemma__ Christmas planner. Anyone signs up with their first name and email, gets their own planner straight away, and is emailed a personal link so they can open it on any other device. Each person only ever sees their own planner. The other tabs show in the sidebar as "Coming soon".
+The free @itsgemma__ family hub: Lists and Calendar. Anyone signs up with their first name and email, gets their own hub straight away, and is emailed a personal link so they can open it on any other device. Each person only ever sees their own hub.
+
+History: the site launched on 19 Nov 2026 as a Christmas present planner. Gem retired that on 9 Dec 2026 and the same site became the hub. The storage bucket (`christmas`), the sign-in cookie (`xmas`) and the Klaviyo event (`Christmas planner link`) keep their old names so existing accounts, sign-ins and the link email keep working. They are invisible to visitors.
 
 Everything is on @itsgemma__ accounts: its own GitHub, Netlify and Klaviyo.
 
 ## What's in this folder
-- `public/index.html` the sign-up page and the planner
+- `public/index.html` the sign-up page and the hub (Lists and Calendar)
 - `public/privacy.html` how details are used (contact email: itsgemma.hello@gmail.com)
 - `netlify/functions/` the behind-the-scenes jobs: sign up, sign in by link, load, save, send the link again, sign out, delete my data
-- `tests/run.js` proves people can only see their own planner (run `npm test`)
+- `tests/run.js` proves people can only see their own hub (run `npm test`)
 
-Planners are saved in Netlify Blobs, the storage that comes free with every Netlify site. Nothing extra to set up.
+Hubs are saved in Netlify Blobs, the storage that comes free with every Netlify site. Nothing extra to set up.
 
 ## Step 8: Netlify (about 15 minutes, no Terminal)
 1. Go to app.netlify.com and log in with itsgemma.hello@gmail.com. The free plan is fine to start.
@@ -37,8 +39,9 @@ From then on, every time Claude pushes a change, Netlify puts it live by itself.
 2. **Private key:** Settings, API keys, Create private API key. Name it "Christmas planner", give it **Full access** to Events, Profiles, Lists, Subscriptions and Data privacy. Copy it into Netlify as KLAVIYO_PRIVATE_KEY.
 3. **Newsletter list:** Audience, Lists and segments, Create list, call it "Gem's emails". Open it, Settings, copy the **List ID** into Netlify as KLAVIYO_NEWS_LIST_ID. Only people who tick the box go on this list.
 4. **The link email (the important one):** this only shows up after the first sign-up, so sign up once yourself on the live page first. Then: Flows, Create flow, Build your own, trigger **Metric**, choose **Christmas planner link**. Add an email:
-   - Subject: `Your Christmas planner`
-   - Text: `Hi {{ event.first_name }}, here's your own link to your Christmas planner. Open it on any phone or laptop and you'll go straight in: {{ event.link }}` (make the link a button).
+   - Subject: `Your family hub link`
+   - Text: `Hi {{ event.first_name }}, here's your own link to your family hub. Open it on any phone or laptop and you'll go straight in: {{ event.link }}` (make the link a button).
+   - The flow was first set up with Christmas planner wording in Nov 2026. Edit the email's subject and text in Klaviyo; the trigger metric stays as it is.
    - In the flow's settings, turn off "Skip recently emailed profiles" and set it live. If Klaviyo offers to mark the email as **transactional**, say yes: it's a sign-in link, not marketing.
 5. Sign up again with the same email on the live page: the email should arrive within a couple of minutes.
 
@@ -52,10 +55,10 @@ Anyone who keeps people's details for a business usually has to pay a small year
 Run through the testing to-dos (kept in Gem's planning notes).
 
 ## Fixes (standing permission)
-**Ross, 19 Nov 2026:** Claude may commit and push fixes to the planner (this repository) without asking first. Netlify puts each push live within a minute or two. Before every push, run `npm test` and check the page script.
+**Ross, 19 Nov 2026:** Claude may commit and push fixes to this site (this repository) without asking first. New features wait for Gem's go. Netlify puts each push live within a minute or two. Before every push, run `npm test` and check the page script.
 
 ## Notes
-- Signing up with an email that already has a planner never opens that planner. It just emails the owner a fresh link. That's on purpose, so nobody can get into someone else's planner by typing their email.
+- Signing up with an email that already has a hub never opens that hub. It just emails the owner a fresh link. That's on purpose, so nobody can get into someone else's hub by typing their email.
 - Every new link replaces the old one. Phones and laptops already signed in stay signed in.
-- "Delete my planner" removes everything straight away and asks Klaviyo to delete the email too.
+- "Delete my details" removes everything straight away and asks Klaviyo to delete the email too.
 - Before any change goes live, run `npm test` and check the page script (the 4 Nov client hub outage lesson).

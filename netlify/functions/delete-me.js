@@ -4,7 +4,7 @@ import * as U from './_lib/users.js';
 import * as K from './_lib/klaviyo.js';
 import { json, parseBody, safe, v2 } from './_lib/http.js';
 
-// POST { confirm: "DELETE" } -> deletes the signed-in person's planner, account, link and email record,
+// POST { confirm: "DELETE" } -> deletes the signed-in person's hub, account, link and email record,
 // asks Klaviyo to delete their profile, and signs the device out. Cannot be undone.
 const handler = safe(async (event) => {
   if (event.httpMethod !== 'POST') return json(405, { error: 'POST only' });
@@ -12,7 +12,8 @@ const handler = safe(async (event) => {
   const user = await U.current(S, event);
   if (!user) return json(401, { error: 'Not signed in.' });
   if (parseBody(event).confirm !== 'DELETE') return json(400, { error: 'Confirm first.' });
-  await S.del(`planner/${user.id}`);
+  await S.del(`hub/${user.id}`);
+  await S.del(`planner/${user.id}`); // anything left from the site's first version (Nov 2026)
   if (user.tokenHash) await S.del(`token/${user.tokenHash}`);
   await S.del(`email/${A.hash(user.email)}`);
   await S.del(`users/${user.id}`);

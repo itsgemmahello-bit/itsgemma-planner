@@ -4,7 +4,7 @@ import * as U from './_lib/users.js';
 import * as K from './_lib/klaviyo.js';
 import { json, parseBody, safe, v2 } from './_lib/http.js';
 
-const SAME = 'If that email has a planner, a fresh link is on its way. Check spam too.';
+const SAME = 'If that email is signed up, a fresh link is on its way. Check spam too.';
 
 // POST { email } -> emails a fresh personal link. Same reply whether or not the email exists.
 const handler = safe(async (event) => {

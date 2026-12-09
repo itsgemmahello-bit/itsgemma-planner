@@ -1,5 +1,6 @@
 // Klaviyo (free account, Ross sets it up). Three jobs, each silent if the keys are not set yet:
-//  1. sendLink: records a "Christmas planner link" event. A Klaviyo flow triggered by that event emails the link.
+//  1. sendLink: records a "Christmas planner link" event (the metric name is kept from the site's first version because
+//     the Klaviyo flow that sends the email is triggered by it; the email's own wording lives in Klaviyo). A flow emails the link.
 //  2. subscribe: only when the person ticked "send me Gem's emails", adds them to the newsletter list.
 //  3. forget: when someone deletes their data, asks Klaviyo to delete their profile too.
 const REV = '2024-10-15';
@@ -31,7 +32,7 @@ async function subscribe({ email }) {
   const r = await fetch('https://a.klaviyo.com/api/profile-subscription-bulk-create-jobs/', {
     method: 'POST', headers: headers(),
     body: JSON.stringify({ data: { type: 'profile-subscription-bulk-create-job',
-      attributes: { custom_source: 'Christmas planner sign-up', profiles: { data: [{ type: 'profile', attributes: { email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] } },
+      attributes: { custom_source: 'Family hub sign-up', profiles: { data: [{ type: 'profile', attributes: { email, subscriptions: { email: { marketing: { consent: 'SUBSCRIBED' } } } } }] } },
       relationships: { list: { data: { type: 'list', id: list } } } } }),
   });
   if (!r.ok && r.status !== 202) { console.error('klaviyo subscribe', r.status, await r.text()); return false; }
@@ -48,6 +49,6 @@ async function forget({ email }) {
   return true;
 }
 
-const plannerLink = (token) => `${(process.env.SITE_URL || process.env.URL || '').replace(/\/$/, '')}/?t=${token}`;
+const hubLink = (token) => `${(process.env.SITE_URL || process.env.URL || '').replace(/\/$/, '')}/?t=${token}`;
 
-export { sendLink, subscribe, forget, plannerLink };
+export { sendLink, subscribe, forget, hubLink };

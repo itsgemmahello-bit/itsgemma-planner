@@ -4,193 +4,227 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gem's family hub | @itsgemma__</title>
-<meta name="description" content="Gem's family hub: lists, a calendar and more for the whole family, free, opening in the new year.">
+<meta name="description" content="Gem's family hub: lists that sort themselves and a calendar for the whole family. Free, on your phone and your laptop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cormorant+Garamond:wght@700&family=Nunito:wght@400;700;800&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Cormorant+Garamond:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* Layout: Gem's Christmas page. Dark green sidebar listing every tab (only Christmas open, the rest "Coming soon"),
-   candy-stripe wrapping-paper bars, one calm column: totals first, then people, then each person's presents. */
+/* Gem's family hub. Wave Wrap palette: navy, aqua, cream, blush. Cormorant headings, Caveat Brush for the handwritten bits,
+   a navy sidebar with the pages, candy stripe along the top, one calm column. */
 :root{
-  --bg:#fbe4ea; --surface:#fff8f5; --fg:#4a0d18; --muted:#8e4b58; --line:#f0c2cd;
-  --indigo:#6d0f26; --pink:#8a1230; --onaccent:#ffffff; --tint:#fbe9ee;
-  --stripeA:#d3203a; --stripeB:#f4a6bc; --stripeC:#1f5a3a; --stripeD:#6d0f26;
-  --good:#2e5e3e; --goodbg:#e3efe6; --bad:#7a0a16; --badbg:#f7d0d6;
-  --side:#1f4a32; --sidefg:#fffaf3; --sideacc:#f4a6bc;
-  --shadow:rgba(158,19,37,.12);
-  --display:'Cormorant Garamond',Georgia,serif; --body:'Nunito','Helvetica Neue',Arial,sans-serif; --hand:'Caveat Brush','Comic Sans MS',cursive;
-  --stripes:linear-gradient(90deg,var(--stripeD) 0 14.286%,var(--stripeA) 14.286% 28.571%,var(--stripeB) 28.571% 42.857%,var(--stripeD) 42.857% 57.143%,var(--stripeC) 57.143% 71.429%,var(--stripeB) 71.429% 85.714%,var(--stripeD) 85.714% 100%);
+  --navy:#222152; --aqua:#BFD9DA; --cream:#FCF2E6; --blush:#EDC5C6;
+  --bg:#FCF2E6; --surface:#fffaf3; --surface-2:#e6f0f0; --fg:#222152; --muted:#55547a; --line:rgba(34,33,82,.14);
+  --side:#222152; --sidefg:#FCF2E6; --sideacc:#EDC5C6;
+  --accent:#222152; --onaccent:#FCF2E6; --good:#2f6b4f; --bad:#a3283f; --shadow:rgba(34,33,82,.10);
+  --stripes:linear-gradient(90deg,#222152 0 14.286%,#BFD9DA 14.286% 28.571%,#EDC5C6 28.571% 42.857%,#222152 42.857% 57.143%,#BFD9DA 57.143% 71.429%,#EDC5C6 71.429% 85.714%,#222152 85.714% 100%);
+  --display:'Cormorant Garamond',Georgia,serif; --body:'Nunito','Helvetica Neue',Arial,sans-serif; --hand:'Caveat Brush','Bradley Hand',cursive;
   color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root{
-  --bg:#22080d; --surface:#33101a; --fg:#ffeef2; --muted:#e0a7b4; --line:#57202d;
-  --indigo:#ffb3c4; --pink:#ff5a6e; --onaccent:#2a0508; --tint:#431620;
-  --stripeA:#9e1325; --stripeB:#c45a78; --stripeC:#2e6b47; --stripeD:#5e1022;
-  --good:#8fd6a3; --goodbg:#1f3a28; --bad:#ffc2cb; --badbg:#5a1a22;
-  --side:#163826; --sidefg:#fffaf3; --sideacc:#f4a6bc;
-  --shadow:rgba(0,0,0,.4); color-scheme:dark}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html,body{overflow-x:clip;max-width:100%}
-html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
-a{color:var(--indigo)}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(2.1rem,5.5vw,3rem);line-height:1.05;margin:2px 0 0;color:var(--indigo);text-wrap:balance}
-h2{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;margin:0;color:var(--indigo);text-wrap:balance}
-.kicker{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--pink)}
-.sub{color:var(--muted);margin:0;max-width:62ch}
-.note{font-size:13px;color:var(--muted);margin:0}
-.msg{font-size:14px;font-weight:700;margin:0;color:var(--good)}
-.msg.err{color:var(--bad)}
-.btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-size:15px;font-weight:800;padding:10px 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
-.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--onaccent)}
-.btn.big{font-size:17px;padding:13px 24px}
-.btn.sm{font-size:13px;padding:6px 12px}
-.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
-.linkbtn{appearance:none;background:none;border:0;color:var(--indigo);font:inherit;font-weight:800;font-size:14px;cursor:pointer;padding:4px 2px;text-decoration:underline}
-label.f{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--muted);min-width:0}
-input[type=text],input[type=email],input[type=number],input[type=url]{font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
-.card{background:var(--stripes) top/100% 6px no-repeat,var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 18px 18px;box-shadow:0 4px 18px var(--shadow);min-width:0;display:grid;gap:14px}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{appearance:none;border:1px solid var(--line);background:var(--tint);color:var(--fg);font:inherit;font-size:14px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--pink);color:var(--onaccent);border-color:var(--pink)}
-.chip.add{border-style:dashed;background:transparent}
-
-/* Loading */
+html,body{margin:0;overflow-x:clip;max-width:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--aqua);outline-offset:2px}
+a{color:var(--navy)}
 #loading{min-height:60vh;display:grid;place-items:center;color:var(--muted);font-weight:700}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;color:var(--navy);line-height:1.05;margin:2px 0 0}
+h2{font-family:var(--display);font-weight:700;font-size:1.55rem;line-height:1.1;margin:0 0 4px;color:var(--navy)}
+h3.lab{margin:0 0 10px;font-size:11.5px;letter-spacing:.2em;font-weight:800;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hand{font-family:var(--hand);font-size:19px;color:var(--navy);font-weight:400}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.note{font-size:13px;color:var(--muted);margin:0}
+.empty{font-size:14px;color:var(--muted);margin:10px 0 4px;font-family:var(--hand);font-size:18px}
+input[type=text],input[type=email],input:not([type]),input[type=time],input[type=date],select,textarea{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;min-width:0;font-size:16px}
+.btn{appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--onaccent);font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--accent)}
+.btn.sm{padding:5px 11px;font-size:13px}
+.btn.big{width:100%;padding:13px 18px;font-size:16px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.linkbtn{appearance:none;background:none;border:0;color:var(--navy);font-weight:800;font-size:13px;cursor:pointer;padding:4px 2px;text-decoration:underline}
+.linkbtn.del{color:var(--bad)}
+.x{appearance:none;background:none;border:0;color:var(--muted);font-size:18px;line-height:1;cursor:pointer;padding:0 6px;border-radius:8px}
+.x:hover{color:var(--bad)}
+.msg{min-height:20px;font-size:14px;font-weight:700;color:var(--good);margin:6px 0 0}
+.msg.err{color:var(--bad)}
+.card{background:var(--stripes) top/100% 6px no-repeat,var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 18px 18px;box-shadow:0 4px 18px var(--shadow);min-width:0}
+.card.plain{background:var(--surface)}
 
 /* Sign-up page */
-#gate{background:var(--stripes) top/100% 10px no-repeat,var(--bg);min-height:100vh;padding-block:44px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.gate{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
-@media (max-width:820px){.gate{grid-template-columns:minmax(0,1fr);gap:24px}}
-.gate .sig{font-family:var(--hand);font-size:30px;color:var(--pink);line-height:1}
-.gate h1{font-size:clamp(2.4rem,6.5vw,3.6rem)}
-.gate .points{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
-.gate .points li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start}
-.gate .points li::before{content:"";width:18px;height:18px;margin-top:4px;border-radius:5px;background:var(--stripes);box-shadow:0 0 0 2px var(--surface) inset}
+#gate{min-height:100vh;background:var(--stripes) top/100% 8px no-repeat,var(--bg);padding:40px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.gate{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}
+.gate .sig{font-family:var(--hand);font-size:30px;color:var(--navy);display:block;line-height:1}
+.gate h1{font-size:clamp(2.2rem,5vw,3.4rem);margin-top:6px}
+.points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+.points li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.points li::before{content:"";flex:none;width:12px;height:12px;border-radius:4px;background:var(--aqua);border:1px solid var(--navy);margin-top:6px}
 .mock{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:8px;max-width:440px;box-shadow:0 4px 18px var(--shadow)}
+.mock .eg{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
 .mock .mh{display:flex;justify-content:space-between;font-weight:800}
 .mock .mh span{color:var(--muted);font-weight:700;font-size:14px}
 .mock .mg{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
 .mock .mg em{font-style:normal;color:var(--good);font-weight:800;font-size:12px}
-.mock .eg{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-.check{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start;font-size:14px;color:var(--fg)}
-.check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--pink)}
-.check.optin{background:color-mix(in srgb,var(--pink) 12%,transparent);border:1px solid color-mix(in srgb,var(--pink) 40%,transparent);border-radius:12px;padding:12px}
-.check.optin strong{display:block;margin-bottom:2px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f{display:grid;gap:4px;font-size:13px;font-weight:800;color:var(--muted)}
+#signup,#resend{display:grid;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:14px;font-weight:600;color:var(--fg)}
+.check input{margin-top:4px;width:18px;height:18px;flex:none}
+.check.optin{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hp{position:absolute;left:-9999px;top:-9999px}
+@media (max-width:820px){.gate{grid-template-columns:1fr;gap:22px}#gate{padding-top:28px}}
 
-/* Planner shell */
-.gshell{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--side) 240px,transparent 240px)}
+/* Hub shell */
+.gshell{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
 .gside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--side);color:var(--sidefg);padding:26px 18px 18px;display:flex;flex-direction:column;gap:20px;z-index:6}
 .gbrand .sig{font-family:var(--hand);font-size:30px;line-height:1;color:var(--sideacc);display:block}
 .gbrand .nm{font-family:var(--hand);font-size:34px;line-height:1;color:var(--sideacc);margin:2px 0 0}
 .gbrand .by{font-size:12px;font-weight:700;opacity:.75;margin-top:6px}
-.gnav p{margin:0 0 6px;font-weight:800;font-size:11px;letter-spacing:.2em;color:rgba(255,250,243,.62)}
+.gnav p{margin:0 0 6px;font-weight:800;font-size:11px;letter-spacing:.2em;color:rgba(252,242,230,.62)}
 .gnav .list{display:flex;flex-direction:column;gap:2px}
-.gnav a,.gnav button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 14px;border-radius:12px;color:var(--sidefg);text-decoration:none;font:inherit;font-weight:700;font-size:15px;background:none;border:0;text-align:left;cursor:pointer}
+.gnav a{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 14px;border-radius:12px;color:var(--sidefg);text-decoration:none;font-weight:700;font-size:15px}
+.gnav a:hover{background:rgba(252,242,230,.08)}
 .gnav a.on{background:var(--sideacc);color:var(--side)}
-.gnav button{opacity:.85}
-.gnav button:hover{background:rgba(255,250,243,.08)}
-.soon{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border:1px solid rgba(255,250,243,.4);border-radius:999px;padding:1px 8px;white-space:nowrap}
-.soonnote{font-size:13px;line-height:1.4;background:rgba(255,250,243,.1);border-radius:12px;padding:10px 12px;margin:0}
-/* Christmas closed (XMAS_OPEN false): hide the planner, show the wrapped-up panel */
-.xclosed .hero,.xclosed .filters,.xclosed #quick,.xclosed #people,.xclosed section[aria-labelledby="ppl-h"]{display:none !important}
-.gmain{min-width:0;background:var(--stripes) top/100% 8px no-repeat,var(--bg);padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:860px;margin:0 auto;display:grid;gap:18px}
-@media (max-width:820px){
-  .gshell{display:block;background:none}
-  .gside{position:static;height:auto;padding:14px max(16px,env(safe-area-inset-left,0px));gap:10px}
-  .gbrand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gbrand .sig,.gbrand .nm{font-size:26px}.gbrand .by{margin:0}
-  .gnav p{display:none}
-  .gnav .list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px}.gnav .list::-webkit-scrollbar{display:none}
-  .gnav a,.gnav button{width:auto;white-space:nowrap;padding:6px 12px;font-size:14px}
-}
+.sidefoot{margin-top:auto;font-size:12px;color:rgba(252,242,230,.7);display:grid;gap:6px}
+.sidefoot .st::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blush);margin-right:6px}
+.sidefoot .st.ok::before{background:var(--aqua)}
+.sidefoot .st.err::before{background:#ff9aa8}
+.gmain{min-width:0;background:var(--stripes) top/100% 8px no-repeat,var(--bg);padding:0 max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:16px}
 header.top{padding:26px 0 0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
-.days{font-family:var(--display);font-size:1.5rem;color:var(--pink);font-weight:700;white-space:nowrap}
+header.top h1{font-size:clamp(2rem,5vw,2.8rem)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.foot .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f6dfe0;border-radius:12px;padding:10px 14px;font-weight:700}
+@media (max-width:820px){
+  .gshell{display:block}
+  .gside{position:static;height:auto;padding:14px max(16px,env(safe-area-inset-left,0px));gap:10px;flex-direction:row;flex-wrap:wrap;align-items:center}
+  .gbrand{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.gbrand .sig,.gbrand .nm{font-size:26px}.gbrand .by{margin:0}
+  .gnav{width:100%}.gnav p{display:none}
+  .gnav .list{flex-direction:row;overflow-x:auto;scrollbar-width:none;gap:6px}.gnav .list::-webkit-scrollbar{display:none}
+  .gnav a{width:auto;white-space:nowrap;padding:6px 12px;font-size:14px}
+  .sidefoot{display:none}
+  header.top{padding-top:18px}
+}
 
-/* Totals */
+/* Pill tabs (lists, and the calendar's Day / Week / Month) */
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);font-weight:700;padding:8px 14px;border-radius:999px;white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+.tab.new{border-style:dashed;color:var(--muted)}
+
+/* Lists */
 .hero{background:var(--stripes);border-radius:18px;padding:16px;box-shadow:0 10px 30px var(--shadow)}
-.tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
-.tiles .tile{padding:12px 10px}
-.tiles .tile .v small{font-family:var(--body);font-size:.5em;font-weight:700;color:var(--muted)}
-.tiles .tile .l{font-size:11.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (min-width:821px) and (max-width:1200px){.tiles .tile{padding:12px 8px}.tiles .tile .l{font-size:10.5px}}
-@media (min-width:821px) and (max-width:1000px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.tiles .tile .l{font-size:11.5px}}
-.tiles .tile .v{font-size:clamp(1.4rem,2.4vw,2rem)}
-@media (max-width:820px) and (min-width:561px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .tile .v{font-size:2rem}}
-.tile{background:var(--surface);border-radius:12px;padding:12px 14px;min-width:0}
-.tile .v{font-family:var(--display);font-weight:700;font-size:2rem;line-height:1}
-.tile .l{font-size:12px;color:var(--muted);margin-top:4px;font-weight:700}
-.tile.over .v{color:var(--bad)}
+.hero .tag{background:var(--surface);border-radius:14px;padding:14px 16px}
+.hero .lab{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero .big{font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,9vw,4rem);line-height:.95;color:var(--navy)}
+.hero .big small{font-family:var(--body);font-size:16px;font-weight:700;color:var(--muted)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.tile{appearance:none;text-align:left;cursor:pointer;background:var(--surface);border:1px solid rgba(255,255,255,.8);border-radius:12px;padding:12px 14px;min-width:0}
+.tile .v{font-family:var(--display);font-weight:700;font-size:1.9rem;line-height:1}
+.tile .l{font-size:12px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile[aria-current="true"]{box-shadow:inset 0 0 0 2px var(--accent)}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cnt{font-size:12.5px;font-weight:800;color:var(--muted)}
+.add-row{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.add-row input{flex:1 1 150px}
+.add-row select{flex:0 1 150px}
+.sec{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);margin:14px 0 0;padding-bottom:4px;border-bottom:2px solid var(--blush)}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:42px;border-bottom:1px dashed var(--line)}
+.ck{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--navy);background:transparent;padding:0;display:grid;place-items:center;color:var(--navy);font-size:12px;font-weight:800}
+.ck.on{background:var(--aqua)}
+.items .t{font-weight:700;font-size:15px;overflow-wrap:anywhere;min-width:0;padding:6px 0}
+.items li.done .t{text-decoration:line-through;color:var(--muted);font-weight:600}
+.lfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.lfoot .sp{flex:1}
+.lists{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);align-items:start}
+.lists .col{display:grid;gap:16px;min-width:0}
+@media (min-width:760px){.lists.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ren input{font-size:18px;font-family:var(--display);font-weight:700}
 
-/* People */
-.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.addrow{display:grid;grid-template-columns:minmax(0,1fr) 120px auto;gap:10px;align-items:end}
-@media (max-width:560px){.addrow{grid-template-columns:minmax(0,1fr) 100px}.addrow .btn{grid-column:1/-1}
-  .plist .addrow{grid-template-columns:minmax(0,1fr) 84px auto}.plist .addrow .btn{grid-column:auto;padding:10px 14px}}
-.panel{display:grid;gap:12px;background:var(--tint);border-radius:12px;padding:14px}
-.plist{display:grid;gap:8px}
-.plist:empty{display:none}
-.plist .addrow{align-items:center}
-.ro{font-size:16px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);min-width:0;overflow-wrap:anywhere}
-.ro.money{font-weight:700;color:var(--muted)}
-.prow-acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
-
-/* Quick add */
-.giftrow{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:10px;align-items:end}
-@media (max-width:560px){.giftrow{grid-template-columns:minmax(0,1fr) 96px}.giftrow .btn{grid-column:1/-1}}
-
-/* Each person */
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.filters .lab{font-size:13px;font-weight:800;color:var(--muted)}
-.person-h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
-.person-h h3{font-family:var(--display);font-size:1.6rem;margin:0;color:var(--indigo);overflow-wrap:anywhere}
-.person-h .sum{font-size:14px;color:var(--muted);font-weight:700}
-.person-h .sum.over{color:var(--bad)}
-.meter{height:10px;background:var(--tint);border-radius:999px;overflow:hidden}
-.meter i{display:block;height:100%;background:var(--good);border-radius:999px}
-.meter.over i{background:var(--bad)}
-.gifts{display:grid}
-.gift{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
-.gift .it{font-weight:800;overflow-wrap:break-word}
-@media (max-width:560px){.gift{grid-template-columns:minmax(0,1fr)}.gift .ticks{justify-content:flex-start}.gift .ticks .x{margin-left:auto}}
-.gift .it a{text-decoration:none;border-bottom:1px dashed currentColor}
-.gift .pr{font-size:14px;color:var(--muted);font-weight:700}
-.gift .ticks{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.tick{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
-.tick input{width:20px;height:20px;margin:0;accent-color:var(--good)}
-.gift.done .it{text-decoration:line-through;text-decoration-color:var(--muted)}
-.x{appearance:none;border:0;background:none;color:var(--muted);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;border-radius:8px}
-.x:hover{color:var(--bad)}
-.acts{display:flex;gap:6px;flex-wrap:wrap}
-.confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--badbg);border-radius:10px;padding:10px 12px;font-size:14px;font-weight:700}
-.empty{color:var(--muted);font-size:15px;margin:0}
-
-footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
-.status{font-weight:800}
-.status.err{color:var(--bad)}
-@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* Calendar */
+.cph{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.dnav{display:flex;gap:4px}
+.dnav button{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700}
+.dnav button:hover{background:var(--surface-2)}
+.search{flex:1 1 200px;display:flex}
+.search input{width:100%;border-radius:999px;padding:8px 16px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.stack{display:grid;gap:16px}
+@media (max-width:980px){.grid2{grid-template-columns:1fr}}
+.people{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pchip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 6px 4px 12px;font-weight:800;font-size:13.5px;border:1px solid rgba(34,33,82,.15)}
+.pchip .x{font-size:16px;padding:0 4px;color:inherit;opacity:.7}
+.who{display:flex;flex-wrap:wrap;gap:6px}
+.who button{border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;border:1.5px solid rgba(34,33,82,.25);background:transparent;opacity:.55}
+.who button[aria-pressed="true"]{opacity:1;border-color:var(--navy)}
+.hr{display:grid;grid-template-columns:52px 1fr;gap:10px;min-height:34px;border-top:1px dashed rgba(34,33,82,.12);padding:5px 0}
+.hl{font-size:12px;color:var(--muted);padding-top:4px}
+.hev{display:flex;flex-direction:column;gap:6px}
+.ev{display:grid;gap:3px;background:var(--surface-2);color:var(--navy);border-radius:12px;padding:7px 10px;border-left:6px solid var(--navy)}
+.ev .et{font-size:12px;opacity:.8;white-space:nowrap}
+.ev .en{font-weight:700;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.ev .ev-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ev .x{color:inherit;opacity:.65}
+.ptag{display:inline-block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;border-radius:999px;padding:2px 9px;white-space:nowrap;background:rgba(255,255,255,.75);color:var(--navy)}
+.allday{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.adc{background:var(--surface-2);border-left:4px solid var(--navy);border-radius:10px;padding:5px 10px;font-weight:700;font-size:13px;display:inline-flex;gap:6px;align-items:center}
+.adc .x{padding:0 2px;font-size:15px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.tl li{display:flex;align-items:center;gap:10px;min-width:0}
+.tl li .t{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:700}
+.tl li.done .t{text-decoration:line-through;color:var(--muted);font-weight:600}
+.addrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.addrow input[name=text]{flex:1 1 180px}
+.addrow .full{flex-basis:100%}
+details summary{cursor:pointer;color:var(--navy);font-weight:800;font-size:13.5px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details{margin-top:12px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(160px,1fr));gap:10px;overflow-x:auto;padding-bottom:8px}
+.day{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;align-content:start;gap:8px;min-height:240px;box-shadow:0 4px 18px var(--shadow)}
+.day.is-today{border:2px solid var(--navy)}
+.day h3{margin:0;font-family:var(--hand);font-weight:400;font-size:22px;color:var(--navy)}
+.day h3 span{font-family:var(--body);font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--muted);margin-right:4px}
+.cev{font-size:12.5px;background:var(--surface-2);color:var(--navy);border-left:4px solid var(--navy);border-radius:8px;padding:4px 8px;font-weight:700;overflow-wrap:anywhere}
+.cev b{opacity:.8;margin-right:4px}
+.day .tl{font-size:13.5px}
+.day .ck{width:18px;height:18px;border-radius:6px}
+.inl input{width:100%;background:transparent;border:1px dashed var(--line);font-size:14px}
+.day .more{appearance:none;background:none;border:0;color:var(--navy);font-weight:800;font-size:12.5px;text-align:left;padding:2px 0;text-decoration:underline}
+.mhead,.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mhead span{font-size:11px;letter-spacing:.2em;font-weight:800;color:var(--muted);text-align:center;padding-bottom:4px}
+.mc{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-height:92px;padding:8px;text-align:left;display:flex;flex-direction:column;gap:3px;overflow:hidden;box-shadow:0 4px 18px var(--shadow)}
+.mc.out{opacity:.4}
+.mc.is-today{border:2px solid var(--navy)}
+.mc .mn{font-family:var(--hand);font-size:19px}
+.mev{font-size:11.5px;border-left:3px solid var(--navy);padding-left:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px}
+.mt{font-size:11px;color:var(--good);font-weight:700}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--navy);display:inline-block}
+@media (max-width:820px){.mc{min-height:62px;padding:5px}.mev{display:none}.dots{display:flex}}
+@media (min-width:821px){.dots{display:none}}
+.pill{display:inline-block;font-size:11px;letter-spacing:.12em;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--surface-2);color:var(--navy);text-transform:uppercase}
 </style>
 </head>
 <body>
 
 <div id="loading">Opening your hub…</div>
 
-<!-- Sign-up page: what anyone sees before they have a planner -->
+<!-- Sign-up page: what anyone sees before they are signed in -->
 <main id="gate" hidden>
   <div class="gate">
     <section>
       <span class="sig">@itsgemma__</span>
-      <span class="kicker">Gem's family hub, free</span>
+      <span class="kicker">Gem's family hub · free</span>
       <h1>The lists and the calendar, out of your head and on one page.</h1>
-      <p class="sub" style="margin-top:12px">Gem's family hub opens in the new year, starting with lists and a calendar. Sign up now and you're first in when it opens, with your own link so it works on your phone and your laptop.</p>
+      <p class="sub" style="margin-top:12px">A shopping list that sorts itself by aisle, a to-do list you can copy straight into WhatsApp, and a calendar for the whole family. Sign up with your first name and email and you're straight in, with your own link so it works on your phone and your laptop.</p>
       <ul class="points">
-        <li>Lists: shopping that sorts itself by aisle, to do, and any list you like, with a copy button for WhatsApp</li>
-        <li>Calendar: the whole family's week on one page</li>
-        <li>More pages through the year, and the Christmas present planner back for Christmas 2027</li>
+        <li>Lists: shopping, to do, meal ideas and any list you like</li>
+        <li>Calendar: everyone's week on one page, colour coded by person</li>
+        <li>Saves as you go. Only you can see it.</li>
       </ul>
       <div class="mock" aria-hidden="true">
         <span class="eg">Example</span>
@@ -202,123 +236,102 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
     </section>
 
     <section class="card">
-      <h2>Save your place</h2>
-      <form id="signup" class="card" style="box-shadow:none;border:0;padding:0;background:none" novalidate>
+      <h2>Come on in</h2>
+      <form id="signup" novalidate>
         <label class="f" for="su-name">First name<input id="su-name" name="name" type="text" autocomplete="given-name" maxlength="40" required></label>
         <label class="f" for="su-email">Email<input id="su-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <label class="check optin" for="su-news"><input id="su-news" name="news" type="checkbox"><span><strong>Yes please, keep me posted.</strong> A short email when the hub opens, and the odd one from Gem through the year with what's new. Unsubscribe any time.</span></label>
+        <label class="check optin" for="su-news"><input id="su-news" name="news" type="checkbox"><span><strong>Yes please, keep me posted.</strong> The odd email from Gem with what's new in the hub. Unsubscribe any time.</span></label>
         <div class="hp" aria-hidden="true"><label for="su-website">Leave this empty</label><input id="su-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-        <button class="btn primary big" id="su-go" type="submit">Save my place</button>
-        <p class="note">We'll email you your own link too, so you can open the hub on any device. <a href="/privacy.html">How your details are used</a>.</p>
+        <button class="btn big" id="su-go" type="submit">Open my hub</button>
+        <p class="note">We'll email you your own link too, so you can open it on any device. <a href="/privacy.html">How your details are used</a>.</p>
         <p class="msg" id="su-msg" role="status" aria-live="polite"></p>
       </form>
 
-      <form id="resend" style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:14px" novalidate>
+      <form id="resend" style="border-top:1px solid var(--line);padding-top:14px;margin-top:14px" novalidate>
         <h3 style="margin:0;font-size:16px">Already signed up?</h3>
         <p class="msg err" id="link-msg" role="alert"></p>
         <label class="f" for="rs-email">Your email<input id="rs-email" name="email" type="email" autocomplete="email" maxlength="200" required></label>
-        <button class="btn" id="rs-go" type="submit">Email me my link</button>
+        <button class="btn ghost" id="rs-go" type="submit">Email me my link</button>
         <p class="msg" id="rs-msg" role="status" aria-live="polite"></p>
       </form>
     </section>
   </div>
 </main>
 
-<!-- The planner -->
+<!-- The hub -->
 <div id="app" class="gshell" hidden>
   <aside class="gside">
     <div class="gbrand">
-      <span class="sig">Your</span><p class="nm" id="brand-nm">Christmas</p>
+      <span class="sig">Your</span><p class="nm">Family hub</p>
       <p class="by">by @itsgemma__</p>
     </div>
     <nav class="gnav" aria-label="Your pages">
       <p>YOUR PAGES</p>
-      <div class="list">
-        <a class="on" aria-current="page" href="/">Christmas <span class="soon" id="xmas-pill" hidden>Back for 2027</span></a>
-        <button type="button" data-soon="Calendar">Calendar <span class="soon">Coming soon</span></button>
-        <button type="button" data-soon="Lists">Lists <span class="soon">Coming soon</span></button>
-        <button type="button" data-soon="Meals">Meals <span class="soon">Coming soon</span></button>
-        <button type="button" data-soon="Wellness">Wellness <span class="soon">Coming soon</span></button>
-        <button type="button" data-soon="Money">Money <span class="soon">Coming soon</span></button>
+      <div class="list" id="pages">
+        <a href="#lists" data-page="lists">Lists</a>
+        <a href="#calendar" data-page="calendar">Calendar</a>
       </div>
     </nav>
-    <p class="soonnote" id="soonnote" hidden role="status"></p>
+    <div class="sidefoot"><span class="st" id="status-side">All saved</span><span id="who-side"></span></div>
   </aside>
 
   <div class="gmain">
     <div class="wrap">
       <header class="top">
-        <div><span class="kicker" id="hi">Hi</span><h1 id="page-h1">Christmas presents</h1></div>
-        <span class="days" id="days"></span>
+        <div><span class="kicker" id="hi">Hi</span><h1 id="page-h1">Lists</h1></div>
+        <span class="hand" id="page-sub"></span>
       </header>
 
-      <section class="card" id="xmas-closed" hidden aria-labelledby="xc-h">
-        <h2 id="xc-h">Christmas 2026 is wrapped up</h2>
-        <p class="sub">The present planner is back for Christmas 2027, and anything you saved in it is kept safe until then.</p>
-        <p class="sub">Lists open in the new year, then the calendar, and you'll get an email when each one is ready. Nothing to do for now.</p>
-      </section>
-
-      <section class="hero" aria-label="Totals">
-        <div class="tiles">
-          <div class="tile"><div class="v" id="t-budget">£0</div><div class="l">Total budget</div></div>
-          <div class="tile"><div class="v" id="t-people">0</div><div class="l" id="t-people-l">People to buy for</div></div>
-          <div class="tile"><div class="v" id="t-planned">£0</div><div class="l">On presents so far</div></div>
-          <div class="tile" id="t-left-tile"><div class="v" id="t-left">£0</div><div class="l" id="t-left-l">Left to spend</div></div>
-          <div class="tile"><div class="v" id="t-ordered">0</div><div class="l" id="t-ordered-l">Orders placed</div></div>
-          <div class="tile"><div class="v" id="t-arrived">0</div><div class="l" id="t-arrived-l">Arrived / Bought</div></div>
-        </div>
-      </section>
-
-      <section class="card" aria-labelledby="ppl-h">
-        <h2 id="ppl-h">Who you're buying for</h2>
-        <p class="note">Type their name and budget, then tap Add. Do the same for everyone on your list.</p>
-        <div class="addrow">
-          <label class="f" for="ap-name">Name<input id="ap-name" type="text" maxlength="40" placeholder="e.g. Mum" autocomplete="off"></label>
-          <label class="f" for="ap-budget">Budget (£)<input id="ap-budget" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></label>
-          <button class="btn primary" id="ap-go" type="button">Add</button>
-        </div>
-        <p class="msg err" id="ap-msg" role="status"></p>
-        <div id="plist" class="plist" aria-label="Everyone on your list"></div>
-      </section>
-
-      <section class="card" aria-labelledby="qa-h" id="quick">
-        <h2 id="qa-h">Add a present</h2>
-        <p class="empty" id="qa-empty">Add someone above first, then their presents go here.</p>
-        <div id="qa-body" style="display:grid;gap:12px">
-          <div style="display:grid;gap:6px"><span class="f" style="font-size:13px;font-weight:800;color:var(--muted)">Who's it for?</span><div class="chips" id="qa-who" role="group" aria-label="Who's it for?"></div></div>
-          <form id="qa-form" class="giftrow" novalidate>
-            <label class="f" for="qa-item">Present<input id="qa-item" type="text" maxlength="120" placeholder="e.g. Lego Star Wars set" autocomplete="off"></label>
-            <label class="f" for="qa-price">Price (£)<input id="qa-price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label>
-            <button class="btn primary" type="submit">Add</button>
-            <label class="f" for="qa-link" id="qa-link-wrap" hidden style="grid-column:1/-1">Link (optional)<input id="qa-link" type="url" inputmode="url" maxlength="500" placeholder="Paste the shop link" autocomplete="off"></label>
+      <!-- Lists -->
+      <section id="pane-lists" hidden aria-label="Lists">
+        <div class="wrap" style="gap:14px">
+          <div class="tabs" role="tablist" aria-label="Your lists" id="ltabs"></div>
+          <form class="card" id="newlist" hidden>
+            <h2>A new list</h2>
+            <div class="add-row"><input name="n" maxlength="40" placeholder="e.g. Packing for the weekend" aria-label="List name" required><button class="btn" type="submit">Make it</button><button class="btn ghost" type="button" id="newcancel">Cancel</button></div>
           </form>
-          <div class="acts"><button class="linkbtn" id="qa-link-toggle" type="button">+ Add a link (optional)</button></div>
-          <p class="note">Press Enter to add it and carry straight on with the next one.</p>
-          <p class="msg" id="qa-msg" role="status" aria-live="polite"></p>
+          <div class="hero">
+            <div class="tag">
+              <div class="lab">On your lists</div>
+              <div class="big"><span id="hbig">0</span> <small id="hbigs">things</small></div>
+              <p class="sub" id="hsub" style="margin-top:6px"></p>
+            </div>
+            <div class="row" id="ov"></div>
+          </div>
+          <div class="lists" id="cards"></div>
+          <p class="note">Copy a list to send it on WhatsApp. Shopping sorts itself by aisle as you add things. Tick a meal idea once you've had it.</p>
         </div>
       </section>
 
-      <div class="filters" role="group" aria-label="Show">
-        <span class="lab">Show:</span>
-        <button class="chip" type="button" data-f="all" aria-pressed="true">Everything</button>
-        <button class="chip" type="button" data-f="toorder" aria-pressed="false">Still to order</button>
-        <button class="chip" type="button" data-f="waiting" aria-pressed="false">Waiting to arrive</button>
-        <button class="chip" type="button" data-f="done" aria-pressed="false">Arrived / Bought</button>
-      </div>
-      <div id="people" style="display:grid;gap:14px"></div>
+      <!-- Calendar -->
+      <section id="pane-cal" hidden aria-label="Calendar">
+        <div class="wrap" style="gap:14px">
+          <div class="cph">
+            <div class="tabs" role="tablist" aria-label="Calendar view" id="ctabs"></div>
+            <form class="search" data-f="search" role="search"><input id="q" name="q" placeholder="Search your calendar" aria-label="Search your calendar"></form>
+          </div>
+          <div id="cal"></div>
+          <section class="card plain">
+            <h3 class="lab">WHO'S IN THE HOUSE <span class="hand">a colour each</span></h3>
+            <div class="people" id="people"></div>
+            <form class="addrow" data-f="person" style="margin-top:10px"><input name="text" maxlength="24" placeholder="A name, e.g. Dad" aria-label="Name" required><select name="c" aria-label="Colour"></select><button class="btn">Add</button></form>
+            <p class="note" style="margin-top:8px">Add everyone whose week you keep track of. Tag them on an event and it takes their colour.</p>
+          </section>
+        </div>
+      </section>
 
       <footer class="foot">
-        <span><span class="status" id="status">All saved</span> · <span id="who"></span></span>
-        <span class="acts" id="foot-acts">
+        <span><span id="status">All saved</span> · <span id="who"></span></span>
+        <span class="acts">
           <button class="linkbtn" id="signout" type="button">Sign out</button>
-          <button class="linkbtn" id="del-open" type="button" style="color:var(--bad)">Delete my details</button>
+          <button class="linkbtn del" id="del-open" type="button">Delete my details</button>
           <a href="/privacy.html" class="linkbtn">Privacy</a>
         </span>
       </footer>
       <div class="confirm" id="del-confirm" hidden>
         <span>Delete everything you've saved and your details? This can't be undone.</span>
         <button class="btn sm danger" id="del-yes" type="button">Yes, delete everything</button>
-        <button class="btn sm" id="del-no" type="button">Keep it</button>
+        <button class="btn sm ghost" id="del-no" type="button">Keep it</button>
       </div>
     </div>
   </div>
@@ -327,311 +340,354 @@ footer.foot{display:flex;justify-content:space-between;align-items:center;gap:10
 <script>
 (function () {
   "use strict";
-  var $ = function (id) { return document.getElementById(id); };
-  var GBP = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP" });
-  var money = function (n) { var s = GBP.format(n || 0); return s.slice(-3) === ".00" ? s.slice(0, -3) : s; };
-  var XMAS_OPEN = false; // false from 9 Dec 2026: the present planner is closed until Christmas 2027. Set true to reopen it.
-  var state = { people: [], gifts: [] };
-  var base = null, me = null, filter = "all", whoFor = null;
-  var saveTimer = null, saving = false, pending = false;
-  var openEdit = null, confirmRemove = null;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const uid = () => { const a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, (b) => ("0" + b.toString(16)).slice(-2)).join(""); };
+  const BACKUP = "hub-backup";
+  try { localStorage.removeItem("xmas-backup"); } catch (e) {}
 
-  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function newId() { var a = new Uint8Array(9); crypto.getRandomValues(a); return Array.from(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
-  function num(v) { var n = parseFloat(String(v).replace(/[^0-9.]/g, "")); return isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : 0; }
+  /* ---------- state ---------- */
+  let state = fresh();
+  let base = null, me = null;
+  let saveTimer = null, saving = false, pending = false;
+  const ui = { page: "lists", cur: "all", armed: null, refocus: null, cal: { view: "day", day: todayK(), q: "" } };
+
+  function fresh() { return { lists: [], cal: { people: [], events: {}, tasks: {} } }; }
+  function norm(h) {
+    const o = fresh();
+    if (h && Array.isArray(h.lists)) o.lists = h.lists;
+    if (h && h.cal && typeof h.cal === "object") {
+      if (Array.isArray(h.cal.people)) o.cal.people = h.cal.people;
+      if (h.cal.events && typeof h.cal.events === "object") o.cal.events = h.cal.events;
+      if (h.cal.tasks && typeof h.cal.tasks === "object") o.cal.tasks = h.cal.tasks;
+    }
+    return o;
+  }
   function api(path, opts) {
     opts = opts || {};
     return fetch("/api/" + path, { method: opts.method || "GET", headers: { "content-type": "application/json" }, credentials: "same-origin", body: opts.body ? JSON.stringify(opts.body) : undefined })
-      .then(function (r) { return r.json().catch(function () { return { detail: "HTTP " + r.status + " from /api/" + path }; }).then(function (j) { return { status: r.status, data: j }; }); });
+      .then((r) => r.json().catch(() => ({ detail: "HTTP " + r.status + " from /api/" + path })).then((j) => ({ status: r.status, data: j })));
   }
-  function backup() { try { if (me) localStorage.setItem("xmas-backup", JSON.stringify(state)); } catch (e) {} }
+  function backup() { try { if (me) localStorage.setItem(BACKUP, JSON.stringify(state)); } catch (e) {} }
 
-  /* ---------- Sign-up page ---------- */
+  /* ---------- sign-up page ---------- */
   function showGate(err) {
     $("loading").hidden = true; $("app").hidden = true; $("gate").hidden = false;
     if (err) $("link-msg").textContent = err;
   }
-  $("signup").addEventListener("submit", function (e) {
+  $("signup").addEventListener("submit", (e) => {
     e.preventDefault();
-    var m = $("su-msg"); m.className = "msg"; m.textContent = "";
-    var name = $("su-name").value.trim(), email = $("su-email").value.trim();
+    const m = $("su-msg"); m.className = "msg"; m.textContent = "";
+    const name = $("su-name").value.trim(), email = $("su-email").value.trim();
     if (!name) { m.className = "msg err"; m.textContent = "Add your first name."; $("su-name").focus(); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { m.className = "msg err"; m.textContent = "That email doesn't look right. Check it and try again."; $("su-email").focus(); return; }
-    $("su-go").disabled = true; $("su-go").textContent = "Starting…";
-    api("signup", { method: "POST", body: { name: name, email: email, news: $("su-news").checked, website: $("su-website").value } }).then(function (r) {
-      $("su-go").disabled = false; $("su-go").textContent = "Save my place";
+    const btn = $("su-go"); btn.disabled = true; btn.textContent = "Opening…";
+    const reset = () => { btn.disabled = false; btn.textContent = "Open my hub"; };
+    api("signup", { method: "POST", body: { name, email, news: $("su-news").checked, website: $("su-website").value } }).then((r) => {
+      reset();
       if (r.status === 200 && r.data.status === "in") return load();
       if (r.status === 200) { m.textContent = r.data.message; return; }
       m.className = "msg err"; m.textContent = (r.data.error || "Something went wrong. Try again in a minute.") + (r.data.detail ? " [" + r.data.detail + "]" : "");
-    }).catch(function () { $("su-go").disabled = false; $("su-go").textContent = "Save my place"; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
+    }).catch(() => { reset(); m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
   });
-  $("resend").addEventListener("submit", function (e) {
+  $("resend").addEventListener("submit", (e) => {
     e.preventDefault();
-    var m = $("rs-msg"); m.className = "msg"; m.textContent = "";
+    const m = $("rs-msg"); m.className = "msg"; m.textContent = "";
     $("rs-go").disabled = true;
-    api("resend-link", { method: "POST", body: { email: $("rs-email").value.trim() } }).then(function (r) {
+    api("resend-link", { method: "POST", body: { email: $("rs-email").value.trim() } }).then((r) => {
       $("rs-go").disabled = false; m.textContent = r.data.message || "If that email is signed up, a fresh link is on its way.";
-    }).catch(function () { $("rs-go").disabled = false; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
+    }).catch(() => { $("rs-go").disabled = false; m.className = "msg err"; m.textContent = "Couldn't connect. Check your internet and try again."; });
   });
 
-  /* ---------- Load ---------- */
+  /* ---------- load ---------- */
   function load() {
-    return api("me").then(function (r) {
+    return api("me").then((r) => {
       if (r.status !== 200) return showGate();
-      me = r.data; state = { people: r.data.planner.people || [], gifts: r.data.planner.gifts || [] }; base = r.data.planner.updatedAt || null;
-      if (!whoFor && state.people.length) whoFor = state.people[0].id;
+      me = r.data; state = norm(r.data.hub); base = (r.data.hub && r.data.hub.updatedAt) || null;
       $("loading").hidden = true; $("gate").hidden = true; $("app").hidden = false;
       $("hi").textContent = "Hi " + me.name;
-      $("who").textContent = "Signed in as " + me.email;
-      applyXmasState();
-      render();
-    }).catch(function () { showGate("Couldn't connect. Check your internet and refresh the page."); });
+      $("who").textContent = "Signed in as " + me.email; $("who-side").textContent = me.email;
+      if (!state.lists.length) { seedLists(); changed(); } else render();
+    }).catch(() => { showGate("Couldn't connect. Check your internet and refresh the page."); });
+  }
+  function seedLists() {
+    state.lists = [
+      { id: uid(), name: "To do", kind: "todo", items: [] },
+      { id: uid(), name: "Shopping", kind: "shop", items: [] },
+      { id: uid(), name: "Meal ideas", kind: "meals", items: [] },
+    ];
   }
   function start() {
-    var params = new URLSearchParams(location.search), t = params.get("t");
+    const params = new URLSearchParams(location.search), t = params.get("t");
     if (!t) return load();
-    history.replaceState(null, "", location.pathname);
-    api("session", { method: "POST", body: { token: t } }).then(function (r) {
+    history.replaceState(null, "", location.pathname + location.hash);
+    api("session", { method: "POST", body: { token: t } }).then((r) => {
       if (r.status === 200) return load();
       showGate(r.data.error || "That link didn't work. Ask for a fresh one below.");
-    }).catch(function () { showGate("Couldn't connect. Check your internet and refresh the page."); });
+    }).catch(() => { showGate("Couldn't connect. Check your internet and refresh the page."); });
   }
 
-  /* ---------- Saving ---------- */
-  function setStatus(text, bad) { var s = $("status"); s.textContent = text; s.className = "status" + (bad ? " err" : ""); }
+  /* ---------- saving ---------- */
+  function setStatus(text, bad) {
+    $("status").textContent = text; $("status").style.color = bad ? "var(--bad)" : "";
+    const s = $("status-side"); s.textContent = text; s.className = "st" + (bad ? " err" : text === "All saved" ? " ok" : "");
+  }
   function changed() { backup(); setStatus("Saving…"); clearTimeout(saveTimer); saveTimer = setTimeout(save, 700); render(); }
   function save() {
     if (saving) { pending = true; return; }
     saving = true;
-    api("save", { method: "POST", body: { planner: state, base: base } }).then(function (r) {
+    api("save", { method: "POST", body: { hub: state, base } }).then((r) => {
       saving = false;
       if (r.status === 200) { base = r.data.updatedAt; setStatus("All saved"); }
-      else if (r.status === 409 && r.data.planner) { state = { people: r.data.planner.people || [], gifts: r.data.planner.gifts || [] }; base = r.data.planner.updatedAt; setStatus("Updated from your other device"); render(); }
+      else if (r.status === 409 && r.data.hub) { state = norm(r.data.hub); base = r.data.hub.updatedAt; setStatus("Updated from your other device"); render(); }
       else if (r.status === 401) { showGate("You've been signed out. Ask for your link below to get back in."); return; }
       else { setStatus("Not saved yet, trying again…", true); setTimeout(save, 4000); }
       if (pending) { pending = false; save(); }
-    }).catch(function () { saving = false; setStatus("Offline: not saved yet, trying again…", true); setTimeout(save, 5000); });
+    }).catch(() => { saving = false; setStatus("Offline: not saved yet, trying again…", true); setTimeout(save, 5000); });
   }
 
-  /* ---------- Sums ---------- */
-  function giftsFor(pid) { return state.gifts.filter(function (g) { return g.personId === pid; }); }
-  function spent(list) { return list.reduce(function (a, g) { return a + (g.price || 0); }, 0); }
-  function personById(id) { for (var i = 0; i < state.people.length; i++) if (state.people[i].id === id) return state.people[i]; return null; }
+  /* ---------- pages ---------- */
+  function fromHash() {
+    const h = location.hash.replace("#", "");
+    ui.page = h.indexOf("calendar") === 0 ? "calendar" : "lists";
+    const v = h.split("/")[1];
+    if (ui.page === "calendar" && ["day", "week", "month"].includes(v)) ui.cal.view = v;
+    render();
+  }
+  window.addEventListener("hashchange", fromHash);
+  function render() {
+    if (!me) return;
+    document.querySelectorAll("#pages a").forEach((a) => { const on = a.dataset.page === ui.page; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $("pane-lists").hidden = ui.page !== "lists"; $("pane-cal").hidden = ui.page !== "calendar";
+    if (ui.page === "lists") renderLists(); else renderCal();
+  }
 
-  /* ---------- People ---------- */
-  function nameTaken(n, exceptId) { return state.people.some(function (p) { return p.id !== exceptId && p.name.toLowerCase() === n.toLowerCase(); }); }
-  $("ap-go").addEventListener("click", function () {
-    var m = $("ap-msg"); m.textContent = "";
-    var n = $("ap-name").value.trim().slice(0, 40);
-    if (!n) { m.textContent = "Type their name first."; $("ap-name").focus(); return; }
-    if (nameTaken(n)) { m.textContent = n + " is already on your list."; return; }
-    if (state.people.length >= 60) { m.textContent = "That's the most people one planner can hold."; return; }
-    var p = { id: newId(), name: n, budget: num($("ap-budget").value) };
-    state.people.push(p); whoFor = p.id;
-    $("ap-name").value = ""; $("ap-budget").value = ""; $("ap-name").focus();
-    changed();
-  });
-  $("ap-name").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ap-budget").focus(); } });
-  $("ap-budget").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("ap-go").click(); } });
-
-  /* ---------- Presents ---------- */
-  $("qa-link-toggle").addEventListener("click", function () { $("qa-link-wrap").hidden = false; $("qa-link-toggle").hidden = true; $("qa-link").focus(); });
-  $("qa-form").addEventListener("submit", function (e) {
-    e.preventDefault();
-    var m = $("qa-msg"); m.className = "msg"; m.textContent = "";
-    var item = $("qa-item").value.trim().slice(0, 120);
-    if (!whoFor || !personById(whoFor)) { m.className = "msg err"; m.textContent = "Pick who it's for first."; return; }
-    if (!item) { m.className = "msg err"; m.textContent = "Type the present first."; $("qa-item").focus(); return; }
-    if (state.gifts.length >= 600) { m.className = "msg err"; m.textContent = "That's the most presents one planner can hold."; return; }
-    state.gifts.push({ id: newId(), personId: whoFor, item: item, price: num($("qa-price").value), link: $("qa-link").value.trim().slice(0, 500), ordered: false, received: false });
-    var who = personById(whoFor), used = spent(giftsFor(who.id)), line = "Added " + item + " for " + who.name + ".";
-    if (who.budget > 0) {
-      var diff = Math.round((who.budget - used) * 100) / 100;
-      line += diff > 0 ? " " + who.name + " is still " + money(diff) + " under budget." : diff < 0 ? " " + who.name + " is now " + money(-diff) + " over budget." : " " + who.name + " is now exactly on budget.";
-      m.className = diff < 0 ? "msg err" : "msg";
+  /* ================= LISTS ================= */
+  const AISLES = ["Fruit and veg", "Bakery", "Meat and fish", "Fridge", "Cupboard", "Frozen", "Drinks", "Household", "Other"];
+  const GUESS = [
+    [/apple|banana|grape|berr|orange|lemon|lime|pear|melon|potato|onion|carrot|pepper|tomato|cucumber|lettuce|salad|spinach|broccoli|mushroom|garlic|avocado|courgette|veg|fruit|herb/i, "Fruit and veg"],
+    [/bread|loaf|roll|bagel|wrap|crumpet|muffin|croissant|pitta/i, "Bakery"],
+    [/chicken|beef|mince|pork|bacon|sausage|ham|turkey|lamb|fish|salmon|cod|prawn|tuna steak/i, "Meat and fish"],
+    [/milk|cheese|yog|butter|cream|egg|houmous|hummus/i, "Fridge"],
+    [/pizza|ice|frozen|chips|peas|fish fingers/i, "Frozen"],
+    [/juice|squash|water|coffee|tea\b|wine|beer|gin|coke|lemonade/i, "Drinks"],
+    [/loo|toilet|kitchen roll|bin bag|wash|soap|shampoo|toothpaste|nappy|wipes|bleach|clean|foil|cling|batter(y|ies)|tablet/i, "Household"],
+    [/pasta|rice|tin|beans|cereal|oats|flour|sugar|oil|sauce|stock|crisps|biscuit|snack|jam|peanut|honey|spice|noodle/i, "Cupboard"],
+  ];
+  const byId = (id) => state.lists.find((l) => l.id === id);
+  const lbl = (l) => (l.kind === "shop" ? "to get" : l.kind === "meals" ? "ideas" : "left");
+  const row = (i) => `<li class="${i.done ? "done" : ""}"><button class="ck${i.done ? " on" : ""}" type="button" data-tick="${esc(i.id)}" aria-pressed="${!!i.done}" aria-label="${i.done ? "Untick" : "Tick"}: ${esc(i.t)}">${i.done ? "✓" : ""}</button><span class="t">${esc(i.t)}</span><button class="x" type="button" data-del="${esc(i.id)}" aria-label="Remove ${esc(i.t)}">×</button></li>`;
+  function card(L) {
+    const shop = L.kind === "shop", open = L.items.filter((i) => !i.done).length, done = L.items.length - open;
+    let h = "";
+    if (!L.items.length) h = `<p class="empty">${shop ? "Nothing on the shop yet." : L.kind === "meals" ? "No ideas yet." : "Nothing on here yet."}</p>`;
+    else if (shop) { AISLES.forEach((a) => { const xs = L.items.filter((i) => (i.sec || "Other") === a); if (!xs.length) return; xs.sort((x, y) => x.done - y.done); h += `<p class="sec">${a}</p><ul class="items">${xs.map(row).join("")}</ul>`; }); }
+    else h = `<ul class="items">${L.items.filter((i) => !i.done).concat(L.items.filter((i) => i.done)).map(row).join("")}</ul>`;
+    const ph = shop ? "Add to the shop, e.g. Milk" : L.kind === "meals" ? "A meal that always goes down well" : L.kind === "todo" ? "Add a job, e.g. Book the dentist" : "Add to " + L.name;
+    return `<section class="card lc" data-l="${esc(L.id)}" id="l-${esc(L.id)}">
+      <div class="ph"><h2 data-name>${esc(L.name)}</h2><span class="cnt">${L.items.length ? open + " " + lbl(L) : ""}</span></div>
+      <form class="add-row" data-add="${esc(L.id)}"><input name="t" maxlength="120" placeholder="${esc(ph)}" aria-label="${esc(ph)}" required>${shop ? `<select name="sec" aria-label="Aisle"><option value="">Aisle: guess it</option>${AISLES.map((a) => `<option>${a}</option>`).join("")}</select>` : ""}<button class="btn" type="submit">Add</button></form>
+      ${h}
+      <div class="lfoot">${done ? `<button class="linkbtn" type="button" data-act="clear">Clear ticked</button>` : ""}${open ? `<button class="linkbtn" type="button" data-act="copy">Copy the list</button>` : ""}<span class="sp"></span><button class="linkbtn" type="button" data-act="rename">Rename</button>${state.lists.length > 1 ? `<button class="linkbtn del" type="button" data-act="delete">${ui.armed === L.id ? "Tap again to delete" : "Delete list"}</button>` : ""}</div>
+    </section>`;
+  }
+  function renderLists() {
+    $("page-h1").textContent = "Lists"; $("page-sub").textContent = "out of your head and onto the page";
+    if (ui.cur !== "all" && !byId(ui.cur)) ui.cur = "all";
+    const all = ui.cur === "all";
+    $("ltabs").innerHTML = `<button class="tab" type="button" role="tab" data-go="all" aria-selected="${all}">All lists</button>` + state.lists.map((l) => `<button class="tab" type="button" role="tab" data-go="${esc(l.id)}" aria-selected="${l.id === ui.cur}">${esc(l.name)}</button>`).join("") + `<button class="tab new" type="button" id="newbtn">+ New list</button>`;
+    const counts = state.lists.map((l) => [l, l.items.filter((i) => !i.done).length]);
+    const tot = counts.reduce((s, c) => s + c[1], 0);
+    $("hbig").textContent = tot; $("hbigs").textContent = tot === 1 ? "thing" : "things";
+    $("hsub").textContent = counts.filter((c) => c[1]).map((c) => c[1] + " " + (c[0].kind === "shop" ? "to get" : c[0].kind === "meals" ? (c[1] === 1 ? "meal idea" : "meal ideas") : "on " + c[0].name)).join(", ") || "Nothing on any list. Lovely.";
+    $("ov").innerHTML = counts.map(([l, o]) => `<button class="tile" type="button" data-go="${esc(l.id)}" aria-current="${l.id === ui.cur}"><div class="v">${o}</div><div class="l">${esc(l.name)}, ${lbl(l)}</div></button>`).join("");
+    const show = all ? state.lists : [byId(ui.cur)];
+    const right = show.length > 1 ? show.filter((l) => l.kind === "shop") : [], left = show.filter((l) => !right.includes(l));
+    $("cards").className = "lists" + (right.length ? " two" : "");
+    $("cards").innerHTML = right.length ? `<div class="col">${left.map(card).join("")}</div><div class="col">${right.map(card).join("")}</div>` : show.map(card).join("");
+    if (ui.refocus) { const i = document.querySelector(`[data-add="${ui.refocus}"] input`); if (i) i.focus(); ui.refocus = null; }
+  }
+  $("pane-lists").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    const sec = b.closest("[data-l]"), L = sec ? byId(sec.dataset.l) : null;
+    if (b.dataset.go) { ui.cur = b.dataset.go; render(); if (b.classList.contains("tile") && ui.cur !== "all") window.scrollTo({ top: $("cards").offsetTop - 70, behavior: "smooth" }); }
+    else if (b.id === "newbtn") { $("newlist").hidden = false; $("newlist").n.focus(); }
+    else if (b.id === "newcancel") { $("newlist").hidden = true; }
+    else if (!L) return;
+    else if (b.dataset.tick) { const i = L.items.find((x) => x.id === b.dataset.tick); if (i) { i.done = !i.done; changed(); } }
+    else if (b.dataset.del) { L.items = L.items.filter((x) => x.id !== b.dataset.del); changed(); }
+    else if (b.dataset.act === "clear") { L.items = L.items.filter((x) => !x.done); changed(); }
+    else if (b.dataset.act === "copy") {
+      const open = L.items.filter((i) => !i.done);
+      const txt = L.name + "\n" + (L.kind === "shop" ? AISLES.map((a) => { const xs = open.filter((i) => (i.sec || "Other") === a); return xs.length ? "\n" + a + "\n" + xs.map((i) => "- " + i.t).join("\n") : ""; }).join("") : open.map((i) => "- " + i.t).join("\n"));
+      const ok = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy the list"; }, 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(ok).catch(() => { b.textContent = "Couldn't copy"; });
     }
-    m.textContent = line;
-    $("qa-item").value = ""; $("qa-price").value = ""; $("qa-link").value = "";
-    $("qa-link-wrap").hidden = true; $("qa-link-toggle").hidden = false;
-    $("qa-item").focus();
-    changed();
+    else if (b.dataset.act === "rename") {
+      const h = sec.querySelector("[data-name]");
+      h.innerHTML = `<form class="ren"><input name="n" maxlength="40" value="${esc(L.name)}" aria-label="List name"></form>`;
+      const i = h.querySelector("input"); i.focus(); i.select();
+      h.querySelector("form").addEventListener("submit", (ev) => { ev.preventDefault(); i.blur(); });
+      i.addEventListener("blur", () => { const n = i.value.trim(); if (n && n !== L.name) { L.name = n.slice(0, 40); changed(); } else render(); });
+    }
+    else if (b.dataset.act === "delete") {
+      if (ui.armed !== L.id) { ui.armed = L.id; render(); setTimeout(() => { if (ui.armed === L.id) { ui.armed = null; render(); } }, 4000); return; }
+      ui.armed = null; state.lists = state.lists.filter((l) => l.id !== L.id); ui.cur = "all"; changed();
+    }
   });
-  $("qa-price").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("qa-form").requestSubmit(); } });
+  $("pane-lists").addEventListener("submit", (e) => {
+    const f = e.target;
+    if (f.dataset.add) {
+      e.preventDefault(); const L = byId(f.dataset.add), v = f.t.value.trim(); if (!L || !v) return;
+      const it = { id: uid(), t: v.slice(0, 120), done: false };
+      if (L.kind === "shop") { let s = f.sec.value; if (!s) { const g = GUESS.find((r) => r[0].test(v)); s = g ? g[1] : "Other"; } it.sec = s; }
+      L.items.push(it); ui.refocus = L.id; changed();
+    } else if (f.id === "newlist") {
+      e.preventDefault(); const n = f.n.value.trim(); if (!n) return;
+      const id = uid(); state.lists.push({ id, name: n.slice(0, 40), kind: "plain", items: [] }); ui.cur = id; f.n.value = ""; f.hidden = true; ui.refocus = id; changed();
+    }
+  });
 
-  /* ---------- Christmas open or closed ---------- */
-  function applyXmasState() {
-    var closed = !XMAS_OPEN;
-    $("app").classList.toggle("xclosed", closed);
-    $("xmas-closed").hidden = !closed;
-    $("xmas-pill").hidden = !closed;
-    $("days").hidden = closed;
-    $("page-h1").textContent = closed ? "Your family hub" : "Christmas presents";
-    $("brand-nm").textContent = closed ? "Family hub" : "Christmas";
+  /* ================= CALENDAR ================= */
+  const pad = (n) => String(n).padStart(2, "0");
+  const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parse = (k) => { const a = k.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const mondayOf = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const DSH = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const fmtLong = (d) => DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  const fmtShort = (k) => { const d = parse(k); return d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3); };
+  function todayK() { return key(new Date()); }
+  const COL = { navy: ["#222152", "#FCF2E6", "Navy"], aqua: ["#BFD9DA", "#222152", "Aqua"], blush: ["#EDC5C6", "#222152", "Blush"], sage: ["#cfe3c9", "#222152", "Sage"], sun: ["#f5e3b0", "#222152", "Yellow"], lilac: ["#d9d2f0", "#222152", "Lilac"] };
+  const person = (id) => state.cal.people.find((p) => p.id === id);
+  const whoOf = (e) => (e.who || []).map(person).filter(Boolean);
+  function evStyle(e) {
+    const ps = whoOf(e); if (!ps.length) return "";
+    if (ps.length === 1) return ` style="background:${COL[ps[0].c][0]};color:${COL[ps[0].c][1]};border-left-color:${COL[ps[0].c][0] === "#222152" ? "#EDC5C6" : "#222152"}"`;
+    const n = ps.length; const stops = ps.map((p, i) => `${COL[p.c][0]} ${Math.round(i / n * 100)}% ${Math.round((i + 1) / n * 100)}%`).join(",");
+    return ` style="background:linear-gradient(120deg,${stops});color:#222152"`;
   }
+  const tags = (e) => whoOf(e).map((p) => `<span class="ptag">${esc(p.name)}</span>`).join("");
+  const evs = (k) => (state.cal.events[k] || []).slice().sort((a, b) => (a.all ? -1 : b.all ? 1 : a.time.localeCompare(b.time)));
+  const tasks = (k) => state.cal.tasks[k] || [];
+  const TICK = "✓";
+  function tasksHTML(k, small) {
+    const ts = tasks(k);
+    if (!ts.length) return small ? "" : '<p class="empty">No actions for this day</p>';
+    return `<ul class="tl">${ts.map((t) => `<li class="${t.done ? "done" : ""}"><button class="ck${t.done ? " on" : ""}" type="button" data-a="task" data-k="${k}" data-id="${t.id}" aria-pressed="${t.done}" aria-label="Done: ${esc(t.text)}">${t.done ? TICK : ""}</button><span class="t">${esc(t.text)}</span><button class="x" type="button" data-a="deltask" data-k="${k}" data-id="${t.id}" aria-label="Delete action">×</button></li>`).join("")}</ul>`;
+  }
+  const dnav = (step, label) => `<div class="dnav"><button type="button" data-a="step" data-n="-${step}" aria-label="Back">‹</button><button type="button" data-a="step" data-n="0">${label}</button><button type="button" data-a="step" data-n="${step}" aria-label="Forward">›</button></div>`;
+  function whoChips() { return state.cal.people.length ? `<div class="who full" role="group" aria-label="Who's it for?">${state.cal.people.map((p) => `<button type="button" data-who="${p.id}" aria-pressed="false" style="background:${COL[p.c][0]};color:${COL[p.c][1]}">${esc(p.name)}</button>`).join("")}</div>` : "";
+  }
+  const V = {};
+  V.day = () => {
+    const k = ui.cal.day, d = parse(k), isT = k === todayK();
+    const all = evs(k), timed = all.filter((e) => !e.all), ad = all.filter((e) => e.all);
+    const hrs = timed.map((e) => +e.time.slice(0, 2)); const h0 = Math.min(7, ...hrs), h1 = Math.max(20, ...hrs);
+    let sched = "";
+    for (let h = h0; h <= h1; h++) {
+      const list = timed.filter((e) => +e.time.slice(0, 2) === h);
+      sched += `<div class="hr"><span class="hl">${pad(h)}:00</span><div class="hev">${list.map((e) => `<div class="ev"${evStyle(e)}><div class="ev-top"><span class="et">${e.time}${e.end ? " to " + e.end : ""}</span><span>${tags(e)}<button class="x" type="button" data-a="delev" data-k="${k}" data-id="${e.id}" aria-label="Delete event">×</button></span></div><span class="en">${esc(e.text)}</span></div>`).join("")}</div></div>`;
+    }
+    const title = isT ? "Today" : fmtLong(d);
+    return `<div class="cph"><div><span class="kicker">${esc(fmtLong(d).toUpperCase())}</span><h2 style="margin:0">${title}</h2></div>${dnav(1, "Today")}</div>
+    <div class="grid2"><div class="stack">
+      <section class="card plain"><h3 class="lab">THE DAY <span class="hand">${all.length ? all.length + " booked" : "Nothing booked"}</span></h3>
+        ${ad.length ? `<div class="allday">${ad.map((e) => `<span class="adc"${evStyle(e)}>${esc(e.text)} ${tags(e)}<button class="x" type="button" data-a="delev" data-k="${k}" data-id="${e.id}" aria-label="Delete event">×</button></span>`).join("")}</div>` : ""}
+        ${sched}
+        <details><summary>+ Add something to this day</summary><form data-f="ev" data-k="${k}" class="addrow">
+          <input name="text" maxlength="120" placeholder="What's happening?" required aria-label="Event" class="full">
+          <input type="time" name="time" value="09:00" aria-label="Start time"><input type="time" name="end" aria-label="End time">
+          <label class="check" style="align-items:center"><input type="checkbox" name="all"> All day</label>
+          ${whoChips()}
+          <button class="btn">Add</button></form></details>
+      </section>
+    </div><div class="stack">
+      <section class="card plain"><h3 class="lab">ACTIONS <span class="hand">${tasks(k).filter((t) => !t.done).length || "none"} to do</span></h3>${tasksHTML(k)}
+        <form data-f="task" data-k="${k}" class="addrow"><input name="text" maxlength="120" placeholder="Add an action for this day" aria-label="Add an action"><button class="btn">Add</button></form></section>
+    </div></div>`;
+  };
+  V.week = () => {
+    const m = mondayOf(parse(ui.cal.day)), tk = todayK();
+    const cols = [...Array(7)].map((_, i) => {
+      const d = addDays(m, i), k = key(d), list = evs(k);
+      return `<section class="day ${k === tk ? "is-today" : ""}"><h3><span>${DSH[d.getDay()]}</span>${d.getDate()}</h3>
+      ${list.map((e) => `<div class="cev"${evStyle(e)}>${e.all ? "" : "<b>" + e.time + "</b>"}${esc(e.text)}</div>`).join("")}
+      ${tasksHTML(k, true)}
+      <form data-f="task" data-k="${k}" class="inl"><input name="text" maxlength="120" placeholder="+ Add an action" aria-label="Add an action for ${fmtLong(d)}"></form>
+      <button class="more" type="button" data-a="goday" data-k="${k}">Open the day</button></section>`;
+    }).join("");
+    const e = addDays(m, 6);
+    return `<div class="cph"><div><span class="kicker">WEEK OF ${esc(fmtLong(m).toUpperCase())}</span><h2 style="margin:0">${m.getDate()} ${MONTHS[m.getMonth()].slice(0, 3)} to ${e.getDate()} ${MONTHS[e.getMonth()].slice(0, 3)}</h2></div>${dnav(7, "This week")}</div><div class="week">${cols}</div>`;
+  };
+  V.month = () => {
+    const c = parse(ui.cal.day), first = new Date(c.getFullYear(), c.getMonth(), 1), start = mondayOf(first), tk = todayK();
+    let cells = "";
+    for (let i = 0; i < 42; i++) {
+      const d = addDays(start, i), k = key(d), list = evs(k), open = tasks(k).filter((t) => !t.done).length;
+      cells += `<button type="button" class="mc ${d.getMonth() !== c.getMonth() ? "out" : ""} ${k === tk ? "is-today" : ""}" data-a="goday" data-k="${k}" aria-label="${fmtLong(d)}"><span class="mn">${d.getDate()}</span>${list.slice(0, 3).map((e) => `<span class="mev"${evStyle(e)}>${esc(e.text)}</span>`).join("")}${list.length > 3 ? `<span class="mt">+${list.length - 3} more</span>` : ""}${list.length ? `<span class="dots">${list.slice(0, 4).map((e) => { const p = whoOf(e)[0]; return `<i style="background:${p ? COL[p.c][0] : "#222152"}"></i>`; }).join("")}</span>` : ""}${open ? `<span class="mt">${open} action${open > 1 ? "s" : ""}</span>` : ""}</button>`;
+    }
+    return `<div class="cph"><div><span class="kicker">${c.getFullYear()}</span><h2 style="margin:0">${MONTHS[c.getMonth()]}</h2></div><div class="dnav"><button type="button" data-a="month" data-n="-1" aria-label="Previous month">‹</button><button type="button" data-a="step" data-n="0">This month</button><button type="button" data-a="month" data-n="1" aria-label="Next month">›</button></div></div>
+    <div class="mhead">${["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"].map((x) => `<span>${x}</span>`).join("")}</div><div class="mgrid">${cells}</div><p class="note">Tap a day to see it and add to it.</p>`;
+  };
+  V.search = () => {
+    const q = ui.cal.q.trim().toLowerCase(), res = [];
+    if (q) {
+      Object.keys(state.cal.events).sort().forEach((k) => evs(k).forEach((e) => { if (e.text.toLowerCase().includes(q)) res.push(["Event", e.text, fmtShort(k) + (e.time ? " " + e.time : ""), k]); }));
+      Object.keys(state.cal.tasks).sort().forEach((k) => tasks(k).forEach((t) => { if (t.text.toLowerCase().includes(q)) res.push(["Action", t.text, fmtShort(k), k]); }));
+    }
+    return `<section class="card plain"><h3 class="lab">${res.length} RESULT${res.length === 1 ? "" : "S"} FOR “${esc(ui.cal.q.toUpperCase())}”</h3>${res.length ? `<ul class="tl">${res.map((r) => `<li><span class="pill">${r[0]}</span><span class="t">${esc(r[1])} <span class="note" style="display:inline">${esc(r[2])}</span></span><button class="btn sm ghost" type="button" data-a="goday" data-k="${r[3]}">Open</button></li>`).join("")}</ul>` : '<p class="empty">Nothing matched. Try another word.</p>'}</section>`;
+  };
+  function renderCal() {
+    $("page-h1").textContent = "Calendar"; $("page-sub").textContent = "everyone's week on one page";
+    const v = V[ui.cal.view] ? ui.cal.view : "day";
+    $("ctabs").innerHTML = [["day", "Day"], ["week", "Week"], ["month", "Month"]].map((t) => `<button class="tab" type="button" role="tab" data-view="${t[0]}" aria-selected="${t[0] === v}">${t[1]}</button>`).join("") + (v === "search" ? `<button class="tab" type="button" role="tab" data-view="search" aria-selected="true">Search</button>` : "");
+    $("cal").innerHTML = V[v]();
+    $("people").innerHTML = state.cal.people.length ? state.cal.people.map((p) => `<span class="pchip" style="background:${COL[p.c][0]};color:${COL[p.c][1]}">${esc(p.name)}<button class="x" type="button" data-a="delperson" data-id="${p.id}" aria-label="Remove ${esc(p.name)}">×</button></span>`).join("") : '<p class="empty" style="margin:0">Nobody added yet.</p>';
+    const sel = document.querySelector('form[data-f="person"] select'); if (sel && !sel.options.length) sel.innerHTML = Object.keys(COL).map((c) => `<option value="${c}">${COL[c][2]}</option>`).join("");
+  }
+  const A = {
+    step: (d) => { const n = +d.n; ui.cal.day = n === 0 ? todayK() : key(addDays(parse(ui.cal.day), n)); if (ui.cal.view === "search") ui.cal.view = "day"; render(); },
+    month: (d) => { const c = parse(ui.cal.day); ui.cal.day = key(new Date(c.getFullYear(), c.getMonth() + (+d.n), 1)); render(); },
+    goday: (d) => { ui.cal.day = d.k; ui.cal.view = "day"; render(); window.scrollTo({ top: 0, behavior: "smooth" }); },
+    task: (d) => { const t = tasks(d.k).find((x) => x.id === d.id); if (t) { t.done = !t.done; changed(); } },
+    deltask: (d) => { state.cal.tasks[d.k] = tasks(d.k).filter((t) => t.id !== d.id); if (!state.cal.tasks[d.k].length) delete state.cal.tasks[d.k]; changed(); },
+    delev: (d) => { state.cal.events[d.k] = evs(d.k).filter((e) => e.id !== d.id); if (!state.cal.events[d.k].length) delete state.cal.events[d.k]; changed(); },
+    delperson: (d) => { state.cal.people = state.cal.people.filter((p) => p.id !== d.id); Object.keys(state.cal.events).forEach((k) => state.cal.events[k].forEach((e) => { e.who = (e.who || []).filter((w) => w !== d.id); })); changed(); },
+  };
+  const F = {
+    search: (fd) => { ui.cal.q = String(fd.get("q") || ""); if (!ui.cal.q.trim()) return; ui.cal.view = "search"; render(); },
+    ev: (fd, d) => {
+      const text = String(fd.get("text") || "").trim(); if (!text) return;
+      const all = Boolean(fd.get("all")), who = [...document.querySelectorAll('form[data-f="ev"] [data-who][aria-pressed="true"]')].map((b) => b.dataset.who);
+      (state.cal.events[d.k] = state.cal.events[d.k] || []).push({ id: uid(), time: all ? "" : String(fd.get("time") || "09:00"), end: all ? "" : String(fd.get("end") || ""), text: text.slice(0, 120), all, who });
+      changed();
+    },
+    task: (fd, d) => { const text = String(fd.get("text") || "").trim(); if (!text) return; (state.cal.tasks[d.k] = state.cal.tasks[d.k] || []).push({ id: uid(), text: text.slice(0, 120), done: false }); changed(); const el = document.querySelector(`form[data-f="task"][data-k="${d.k}"] input`); if (el) el.focus(); },
+    person: (fd) => { const name = String(fd.get("text") || "").trim(); if (!name || state.cal.people.length >= 12) return; state.cal.people.push({ id: uid(), name: name.slice(0, 24), c: String(fd.get("c") || "navy") }); changed(); },
+  };
+  $("pane-cal").addEventListener("click", (e) => {
+    const w = e.target.closest("[data-who]"); if (w) { w.setAttribute("aria-pressed", w.getAttribute("aria-pressed") === "true" ? "false" : "true"); return; }
+    const v = e.target.closest("[data-view]"); if (v) { ui.cal.view = v.dataset.view; location.hash = "calendar/" + (ui.cal.view === "search" ? "day" : ui.cal.view); render(); return; }
+    const a = e.target.closest("[data-a]"); if (a && A[a.dataset.a]) { e.preventDefault(); A[a.dataset.a](a.dataset); }
+  });
+  $("pane-cal").addEventListener("submit", (e) => { const f = e.target; if (!f.dataset || !F[f.dataset.f]) return; e.preventDefault(); F[f.dataset.f](new FormData(f), f.dataset); });
 
-  /* ---------- Filters, coming soon, footer ---------- */
-  document.querySelectorAll(".filters .chip").forEach(function (b) {
-    b.addEventListener("click", function () {
-      filter = b.getAttribute("data-f");
-      document.querySelectorAll(".filters .chip").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      renderPeople();
-    });
-  });
-  document.querySelectorAll("[data-soon]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var n = $("soonnote"); n.hidden = false;
-      n.textContent = b.getAttribute("data-soon") + " is on its way in the new year. You'll be the first to hear about it.";
-    });
-  });
-  $("signout").addEventListener("click", function () { api("logout", { method: "POST" }).then(function () { location.href = "/"; }); });
-  $("del-open").addEventListener("click", function () { $("del-confirm").hidden = false; $("del-yes").focus(); });
-  $("del-no").addEventListener("click", function () { $("del-confirm").hidden = true; });
-  $("del-yes").addEventListener("click", function () {
+  /* ---------- footer ---------- */
+  $("signout").addEventListener("click", () => { api("logout", { method: "POST" }).then(() => { try { localStorage.removeItem(BACKUP); } catch (e) {} location.href = "/"; }); });
+  $("del-open").addEventListener("click", () => { $("del-confirm").hidden = false; $("del-yes").focus(); });
+  $("del-no").addEventListener("click", () => { $("del-confirm").hidden = true; });
+  $("del-yes").addEventListener("click", () => {
     $("del-yes").disabled = true;
-    api("delete-me", { method: "POST", body: { confirm: "DELETE" } }).then(function (r) {
-      if (r.status === 200) { try { localStorage.removeItem("xmas-backup"); } catch (e) {} me = null; showGate(); $("link-msg").className = "msg"; $("link-msg").textContent = "Your planner and details have been deleted."; return; }
+    api("delete-me", { method: "POST", body: { confirm: "DELETE" } }).then((r) => {
+      if (r.status === 200) { try { localStorage.removeItem(BACKUP); } catch (e) {} me = null; showGate(); $("link-msg").className = "msg"; $("link-msg").textContent = "Everything you saved and your details have been deleted."; return; }
       $("del-yes").disabled = false; setStatus("Couldn't delete just now. Try again.", true);
     });
   });
 
-  /* ---------- Render ---------- */
-  function render() { renderTotals(); renderPeopleList(); renderQuick(); renderPeople(); }
-
-  function renderTotals() {
-    var budget = state.people.reduce(function (a, p) { return a + (p.budget || 0); }, 0);
-    var planned = spent(state.gifts), left = budget - planned;
-    var n = state.gifts.length, o = state.gifts.filter(function (g) { return g.ordered; }).length, r = state.gifts.filter(function (g) { return g.received; }).length;
-    $("t-budget").textContent = money(budget);
-    $("t-people").textContent = state.people.length;
-    $("t-people-l").textContent = state.people.length === 1 ? "Person to buy for" : "People to buy for";
-    $("t-planned").textContent = money(planned);
-    $("t-left").textContent = money(Math.abs(left));
-    $("t-left-l").textContent = left < 0 ? "Over budget" : "Left to spend";
-    $("t-left-tile").className = "tile" + (left < 0 ? " over" : "");
-    $("t-ordered").innerHTML = o + " <small>of " + n + "</small>"; $("t-ordered-l").textContent = "Orders placed";
-    $("t-arrived").innerHTML = r + " <small>of " + n + "</small>"; $("t-arrived-l").textContent = "Arrived / Bought";
-    var now = new Date(), xmas = new Date(now.getFullYear(), 11, 25);
-    if (now > new Date(now.getFullYear(), 11, 26)) xmas = new Date(now.getFullYear() + 1, 11, 25);
-    var d = Math.ceil((xmas - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-    $("days").textContent = d <= 0 ? "Merry Christmas" : d === 1 ? "1 sleep to go" : d + " days to go";
-  }
-
-  // Everyone added so far, one row each, laid out like the Add row. Edit opens that row for changes.
-  function renderPeopleList() {
-    var box = $("plist"); box.textContent = "";
-    state.people.forEach(function (p) {
-      var row = el("div", "addrow");
-      if (openEdit !== p.id) {
-        row.appendChild(el("div", "ro", p.name));
-        row.appendChild(el("div", "ro money", p.budget > 0 ? money(p.budget) : "No budget"));
-        var ed = el("button", "btn", "Edit"); ed.type = "button"; ed.setAttribute("aria-label", "Edit " + p.name);
-        ed.addEventListener("click", function () { openEdit = p.id; confirmRemove = null; renderPeopleList(); var f = $("ed-n-" + p.id); if (f) f.focus(); });
-        row.appendChild(ed);
-        box.appendChild(row);
-        return;
-      }
-      var inN = el("input"); inN.type = "text"; inN.maxLength = 40; inN.value = p.name; inN.id = "ed-n-" + p.id; inN.setAttribute("aria-label", "Name");
-      var inB = el("input"); inB.type = "number"; inB.min = "0"; inB.inputMode = "decimal"; inB.value = p.budget || ""; inB.id = "ed-b-" + p.id; inB.setAttribute("aria-label", "Budget (£)"); inB.placeholder = "Budget";
-      var sv = el("button", "btn primary", "Save"); sv.type = "button";
-      var msg = el("p", "msg err"); msg.setAttribute("role", "status");
-      sv.addEventListener("click", function () {
-        var n = inN.value.trim().slice(0, 40);
-        if (!n) { msg.textContent = "Type their name first."; inN.focus(); return; }
-        if (nameTaken(n, p.id)) { msg.textContent = n + " is already on your list."; return; }
-        p.name = n; p.budget = num(inB.value); openEdit = null; changed();
-      });
-      [inN, inB].forEach(function (i) { i.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); sv.click(); } }); });
-      row.appendChild(inN); row.appendChild(inB); row.appendChild(sv);
-      var acts = el("div", "prow-acts");
-      var cancel = el("button", "linkbtn", "Cancel"); cancel.type = "button";
-      cancel.addEventListener("click", function () { openEdit = null; confirmRemove = null; renderPeopleList(); });
-      var rm = el("button", "linkbtn", "Remove " + p.name); rm.type = "button"; rm.style.color = "var(--bad)";
-      rm.addEventListener("click", function () { confirmRemove = p.id; renderPeopleList(); });
-      acts.appendChild(cancel); acts.appendChild(rm); row.appendChild(acts);
-      if (confirmRemove === p.id) {
-        var n = giftsFor(p.id).length, c = el("div", "confirm"); c.style.gridColumn = "1/-1";
-        c.appendChild(el("span", null, "Remove " + p.name + (n ? " and their " + n + (n === 1 ? " present?" : " presents?") : "?")));
-        var yes = el("button", "btn sm danger", "Yes, remove"); yes.type = "button";
-        yes.addEventListener("click", function () { state.gifts = state.gifts.filter(function (g) { return g.personId !== p.id; }); state.people = state.people.filter(function (x) { return x.id !== p.id; }); openEdit = null; confirmRemove = null; changed(); });
-        var no = el("button", "btn sm", "Keep"); no.type = "button"; no.addEventListener("click", function () { confirmRemove = null; renderPeopleList(); });
-        c.appendChild(yes); c.appendChild(no); row.appendChild(c);
-      }
-      row.appendChild(msg);
-      row.querySelector(".msg").style.gridColumn = "1/-1";
-      box.appendChild(row);
-    });
-  }
-
-  function renderQuick() {
-    var has = state.people.length > 0;
-    $("qa-empty").hidden = has; $("qa-body").hidden = !has;
-    if (whoFor && !personById(whoFor)) whoFor = has ? state.people[0].id : null;
-    if (!whoFor && has) whoFor = state.people[0].id;
-    var box = $("qa-who"); box.textContent = "";
-    state.people.forEach(function (p) {
-      var b = el("button", "chip", p.name); b.type = "button";
-      b.setAttribute("aria-pressed", String(p.id === whoFor));
-      b.addEventListener("click", function () { whoFor = p.id; renderQuick(); $("qa-item").focus(); });
-      box.appendChild(b);
-    });
-  }
-
-  function giftShown(g) {
-    if (filter === "toorder") return !g.ordered && !g.received;
-    if (filter === "waiting") return g.ordered && !g.received;
-    if (filter === "done") return g.received;
-    return true;
-  }
-
-  function renderPeople() {
-    var box = $("people"); box.textContent = "";
-    if (!state.people.length) { box.appendChild(el("p", "empty", "Start by adding the people you're buying for at the top.")); return; }
-    var any = false;
-    state.people.forEach(function (p) {
-      var list = giftsFor(p.id), shown = list.filter(giftShown);
-      if (filter !== "all" && !shown.length) return;
-      any = true;
-      var total = spent(list), over = p.budget > 0 && total > p.budget;
-      var card = el("section", "card"); card.setAttribute("aria-label", p.name);
-
-      var h = el("div", "person-h");
-      h.appendChild(el("h3", null, p.name));
-      h.appendChild(el("span", "sum" + (over ? " over" : ""), p.budget > 0 ? money(total) + " of " + money(p.budget) + (over ? " · over by " + money(total - p.budget) : "") : money(total) + " · no budget set"));
-      card.appendChild(h);
-      if (p.budget > 0) { var m = el("div", "meter" + (over ? " over" : "")); var i = el("i"); i.style.width = Math.min(100, total / p.budget * 100) + "%"; m.appendChild(i); card.appendChild(m); }
-
-      var gl = el("div", "gifts");
-      if (!list.length) gl.appendChild(el("p", "empty", "No presents yet."));
-      shown.forEach(function (g) {
-        var row = el("div", "gift" + (g.received ? " done" : ""));
-        var left = el("div");
-        var it = el("div", "it");
-        if (/^https?:\/\//i.test(g.link || "")) { var a = el("a", null, g.item + " ↗"); a.href = g.link; a.target = "_blank"; a.rel = "noopener noreferrer"; it.appendChild(a); } else it.textContent = g.item;
-        left.appendChild(it);
-        left.appendChild(el("div", "pr", g.price ? money(g.price) : "No price yet"));
-        var ticks = el("div", "ticks");
-        [["ordered", "Ordered"], ["received", "Arrived / Bought"]].forEach(function (k) {
-          var lab = el("label", "tick"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!g[k[0]];
-          cb.addEventListener("change", function () { g[k[0]] = cb.checked; changed(); });
-          lab.appendChild(cb); lab.appendChild(document.createTextNode(k[1])); ticks.appendChild(lab);
-        });
-        var del = el("button", "x", "×"); del.type = "button"; del.setAttribute("aria-label", "Remove " + g.item);
-        del.addEventListener("click", function () { state.gifts = state.gifts.filter(function (x) { return x.id !== g.id; }); changed(); });
-        ticks.appendChild(del);
-        row.appendChild(left); row.appendChild(ticks); gl.appendChild(row);
-      });
-      card.appendChild(gl);
-
-      var acts = el("div", "acts");
-      var add = el("button", "btn sm primary", "+ Add a present for " + p.name); add.type = "button";
-      add.addEventListener("click", function () { whoFor = p.id; renderQuick(); $("quick").scrollIntoView({ behavior: "smooth", block: "start" }); setTimeout(function () { $("qa-item").focus(); }, 300); });
-      acts.appendChild(add);
-      card.appendChild(acts);
-      box.appendChild(card);
-    });
-    if (!any) box.appendChild(el("p", "empty", filter === "toorder" ? "Everything's ordered. Nice." : filter === "waiting" ? "Nothing waiting to arrive." : "Nothing arrived or bought yet."));
-  }
-
+  fromHash();
   start();
 })();
 </script>
