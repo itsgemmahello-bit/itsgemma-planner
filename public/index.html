@@ -346,6 +346,19 @@ details{margin-top:12px}
   const BACKUP = "hub-backup";
   try { localStorage.removeItem("xmas-backup"); } catch (e) {}
 
+  /* ---------- dates ---------- */
+  const pad = (n) => String(n).padStart(2, "0");
+  const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const parse = (k) => { const a = k.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
+  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+  const mondayOf = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
+  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  const DSH = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const fmtLong = (d) => DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  const fmtShort = (k) => { const d = parse(k); return d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3); };
+  function todayK() { return key(new Date()); }
+
   /* ---------- state ---------- */
   let state = fresh();
   let base = null, me = null;
@@ -549,17 +562,6 @@ details{margin-top:12px}
   });
 
   /* ================= CALENDAR ================= */
-  const pad = (n) => String(n).padStart(2, "0");
-  const key = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
-  const parse = (k) => { const a = k.split("-").map(Number); return new Date(a[0], a[1] - 1, a[2]); };
-  const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
-  const mondayOf = (d) => { const x = new Date(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; };
-  const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const DSH = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
-  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  const fmtLong = (d) => DAYS[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
-  const fmtShort = (k) => { const d = parse(k); return d.getDate() + " " + MONTHS[d.getMonth()].slice(0, 3); };
-  function todayK() { return key(new Date()); }
   const COL = { navy: ["#222152", "#FCF2E6", "Navy"], aqua: ["#BFD9DA", "#222152", "Aqua"], blush: ["#EDC5C6", "#222152", "Blush"], sage: ["#cfe3c9", "#222152", "Sage"], sun: ["#f5e3b0", "#222152", "Yellow"], lilac: ["#d9d2f0", "#222152", "Lilac"] };
   const person = (id) => state.cal.people.find((p) => p.id === id);
   const whoOf = (e) => (e.who || []).map(person).filter(Boolean);
